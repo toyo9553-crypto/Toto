@@ -1,0 +1,6927 @@
+-- Deobfuscated Roblox Luau Script (Homelander GUI by GioBolqv1)
+-- Unpacked from multi-layer custom Luau VM:
+--   Layer 1: Repeating-key XOR + Base64 outer wrapper
+--   Layer 2: Custom Luau VM (self-modifying polymorphic opcodes + runtime XOR string decryption)
+--   Layer 3: Anti-tamper Keygen VM proto (LZ77) -> SHA-256 -> custom ChaCha20 -> LZ77
+--   Layer 4: Inner Luau VM bytecode (72 protos, 1,432 encrypted strings)
+
+local v6 = game
+local v8 = "Players"
+v6 = v6:GetService(v8)
+local v0 = v6
+v6 = game
+v8 = "RunService"
+v6 = v6:GetService(v8)
+local v1 = v6
+v6 = game
+v8 = "UserInputService"
+v6 = v6:GetService(v8)
+local v2 = v6
+v6 = game
+v8 = "Lighting"
+v6 = v6:GetService(v8)
+local v3 = v6
+v6 = game
+v8 = "ReplicatedStorage"
+v6 = v6:GetService(v8)
+local v4 = v6
+local v5 = game
+local v7 = "ProximityPromptService"
+v5 = v5:GetService(v7)
+v6 = v0.LocalPlayer
+local v14 = game
+local v16 = "StarterGui"
+v14 = v14:GetService(v16)
+v7 = v14
+v14 = game
+v16 = "CoreGui"
+v14 = v14:GetService(v16)
+v8 = v14
+v14 = game
+v16 = "Workspace"
+v14 = v14:GetService(v16)
+local v9 = v14
+v14 = game
+v16 = "Debris"
+v14 = v14:GetService(v16)
+local v10 = v14
+v14 = game
+v16 = "TweenService"
+v14 = v14:GetService(v16)
+local v11 = v14
+v14 = game
+v16 = "TextChatService"
+v14 = v14:GetService(v16)
+local v12 = v14
+local v13 = game
+local v15 = "Chat"
+v13 = v13:GetService(v15)
+v14 = game.PlaceId
+if v14 ~= 2788229376 then goto L_167 end
+v14 = loadstring
+v15 = game
+local v17 = "https://pastebin.com/raw/JFrBJBZw"
+v15 = v15:HttpGet(v17)
+v14 = v14(v15 --[[..top]])
+v14()
+v15 = getgenv
+if not v15 then goto L_178 end
+v14 = getgenv
+v14 = v14()
+if v14 then goto L_182 end
+v14 = _G
+v15 = workspace.FallenPartsDestroyHeight
+v14.FPDH = v15
+v15 = loadstring
+v16 = game
+local v18 = "https://raw.githubusercontent.com/BocusLuke/UI/main/STX/Module.Lua"
+v16 = v16:HttpGet(v18)
+v15 = v15(v16 --[[..top]])
+v15()
+v15 = loadstring
+v16 = game
+v18 = "https://raw.githubusercontent.com/BocusLuke/UI/main/STX/Client.Lua"
+v16 = v16:HttpGet(v18)
+v15 = v15(v16 --[[..top]])
+v15 = v15()
+v18 = {}
+local v19 = "made by GioBolqv1"
+v18.Title = v19
+v19 = "follow me on Roblox plz"
+v18.Description = v19
+v19 = {}
+local v20 = Color3.fromRGB
+local v21 = 80
+local v22 = 80
+local v23 = 80
+v20 = v20(v21, v22, v23)
+v19.OutlineColor = v20
+v20 = 6
+v19.Time = v20
+v20 = "default"
+v19.Type = v20
+v15:Notify(v18, v19)
+v16 = task.delay
+v17 = 6
+v18 = function()
+    local v0 = v15
+    local v2 = {}
+    local v3 = "I CAN DO WHATEVER THE"
+    v2.Title = v3
+    v3 = "FUUUUUUUCK I WANT *goons*"
+    v2.Description = v3
+    v3 = {}
+    local v4 = Color3.fromRGB
+    local v5 = 80
+    local v6 = 80
+    local v7 = 80
+    v4 = v4(v5, v6, v7)
+    v3.OutlineColor = v4
+    v4 = 1
+    v3.Time = v4
+    v4 = "default"
+    v3.Type = v4
+    v0:Notify(v2, v3)
+    return
+end
+v16(v17, v18)
+v16 = nil
+v17 = pcall
+v18 = function()
+    local v0 = v8
+    v16 = v0
+    local v1 = v16
+    v0 = v1.Name
+    return
+end
+v17, v18 = v17(v18)
+if not v17 then goto L_278 end
+if v16 then goto L_285 end
+v21 = "PlayerGui"
+v19 = v6:WaitForChild(v21)
+v16 = v19
+v19 = Instance.new
+v20 = "ScreenGui"
+v19 = v19(v20)
+v20 = "CustomClientUI"
+v19.Name = v20
+v20 = false
+v19.ResetOnSpawn = v20
+v20 = Enum.ZIndexBehavior.Sibling
+v19.ZIndexBehavior = v20
+v19.Parent = v16
+v20 = false
+v21 = true
+v22 = {}
+v23 = false
+local v24 = true
+local v25 = 0.15
+local v26 = 3.5
+local v27 = false
+local v28 = true
+local v29 = function(p0, p1, p2)
+    local v3 = nil
+    local v4 = nil
+    local v5 = nil
+    local v6 = nil
+    local v7 = p0.InputBegan
+    local v9 = function(p0)
+        local v1 = p0.UserInputType
+        local v2 = Enum.UserInputType.Touch
+        if v1 == v2 then goto L_19 end
+        v1 = p0.UserInputType
+        v2 = Enum.UserInputType.MouseButton1
+        if v1 ~= v2 then goto L_66 end
+        ::L_19::
+        v1 = p2
+        if not v1 then goto L_39 end
+        v1 = v20
+        if not v1 then goto L_39 end
+        v1 = nil
+        v2 = p0.Changed
+        local v4 = function()
+            local v1 = p0
+            local v0 = v1.UserInputState
+            v1 = Enum.UserInputState.End
+            if v0 ~= v1 then goto L_20 end
+            v0 = v1
+            v0:Disconnect()
+            v0 = p1
+            if not v0 then goto L_20 end
+            v0 = p1
+            v0()
+            ::L_20::
+            return
+        end
+        v2 = v2:Connect(v4)
+        v1 = v2
+        return
+        ::L_39::
+        v1 = true
+        v3 = v1
+        v1 = p0.Position
+        v5 = v1
+        v2 = p0
+        v1 = v2.Position
+        v6 = v1
+        v1 = nil
+        v2 = p0.Changed
+        v4 = function()
+            local v1 = p0
+            local v0 = v1.UserInputState
+            v1 = Enum.UserInputState.End
+            if v0 ~= v1 then goto L_37 end
+            v0 = v3
+            if v0 then goto L_14 end
+            return
+            ::L_14::
+            v0 = false
+            v3 = v0
+            v0 = v1
+            v0:Disconnect()
+            local v2 = p0
+            v1 = v2.Position
+            v2 = v5
+            v0 = v1 - v2
+            v1 = v0.Magnitude
+            v2 = 6
+            if not (v1 < v2) then goto L_37 end
+            v1 = p1
+            if not v1 then goto L_37 end
+            v1 = p1
+            v1()
+            ::L_37::
+            return
+        end
+        v2 = v2:Connect(v4)
+        v1 = v2
+        ::L_66::
+        return
+    end
+    v7:Connect(v9)
+    v7 = p0.InputChanged
+    v9 = function(p0)
+        local v1 = p0.UserInputType
+        local v2 = Enum.UserInputType.Touch
+        if v1 == v2 then goto L_19 end
+        v1 = p0.UserInputType
+        v2 = Enum.UserInputType.MouseMovement
+        if v1 ~= v2 then goto L_20 end
+        ::L_19::
+        v4 = p0
+        ::L_20::
+        return
+    end
+    v7:Connect(v9)
+    local v8 = v2
+    v7 = v8.InputChanged
+    v9 = function(p0)
+        local v1 = v4
+        if p0 ~= v1 then goto L_56 end
+        v1 = v3
+        if not v1 then goto L_56 end
+        local v2 = p0.Position
+        local v3 = v5
+        v1 = v2 - v3
+        v2 = p0
+        v3 = UDim2.new
+        local v6 = v6
+        local v5 = v6.X
+        local v4 = v5.Scale
+        local v8 = v6
+        local v7 = v8.X
+        v6 = v7.Offset
+        v7 = v1.X
+        v5 = v6 + v7
+        v8 = v6
+        v7 = v8.Y
+        v6 = v7.Scale
+        local v10 = v6
+        local v9 = v10.Y
+        v8 = v9.Offset
+        v9 = v1.Y
+        v7 = v8 + v9
+        v3 = v3(v4, v5, v6, v7)
+        v2.Position = v3
+        ::L_56::
+        return
+    end
+    v7:Connect(v9)
+    return
+end
+local v30 = Instance.new
+local v31 = "ImageButton"
+v30 = v30(v31)
+v31 = UDim2.new
+local v32 = 0
+local v33 = 100
+local v34 = 0
+local v35 = 45
+v31 = v31(v32, v33, v34, v35)
+v30.Size = v31
+v31 = UDim2.new
+v32 = 0.95
+v33 = -120
+v34 = 0.45
+v35 = 0
+v31 = v31(v32, v33, v34, v35)
+v30.Position = v31
+v31 = Color3.fromRGB
+v32 = 20
+v33 = 20
+v34 = 20
+v31 = v31(v32, v33, v34)
+v30.BackgroundColor3 = v31
+v31 = "rbxthumb://type=Asset&id=101173184874869&w=150&h=150"
+v30.Image = v31
+v31 = Enum.ScaleType.Stretch
+v30.ScaleType = v31
+v31 = true
+v30.Active = v31
+v31 = 0
+v30.BorderSizePixel = v31
+v30.Parent = v19
+v31 = Instance.new
+v32 = "TextLabel"
+v31 = v31(v32)
+v32 = UDim2.new
+v33 = 1
+v34 = 0
+v35 = 1
+local v36 = 0
+v32 = v32(v33, v34, v35, v36)
+v31.Size = v32
+v32 = 1
+v31.BackgroundTransparency = v32
+v32 = "Homelander: OFF"
+v31.Text = v32
+v32 = Color3.new
+v33 = 1
+v34 = 1
+v35 = 1
+v32 = v32(v33, v34, v35)
+v31.TextColor3 = v32
+v32 = Enum.Font.Fantasy
+v31.Font = v32
+v32 = 12.7
+v31.TextSize = v32
+v32 = 2
+v31.ZIndex = v32
+v31.Parent = v30
+v32 = Instance.new
+v33 = "UIStroke"
+v32 = v32(v33)
+v33 = 1.5
+v32.Thickness = v33
+v33 = Color3.fromRGB
+v34 = 0
+v35 = 0
+v36 = 0
+v33 = v33(v34, v35, v36)
+v32.Color = v33
+v32.Parent = v31
+v33 = Instance.new
+v34 = "UICorner"
+v33 = v33(v34)
+v34 = UDim.new
+v35 = 0.2
+v36 = 0
+v34 = v34(v35, v36)
+v33.CornerRadius = v34
+v33.Parent = v30
+v34 = Instance.new
+v35 = "UIStroke"
+v34 = v34(v35)
+v35 = 2
+v34.Thickness = v35
+v35 = Color3.fromRGB
+v36 = 50
+local v37 = 50
+local v38 = 50
+v35 = v35(v36, v37, v38)
+v34.Color = v35
+v35 = Enum.ApplyStrokeMode.Border
+v34.ApplyStrokeMode = v35
+v34.Parent = v30
+v35 = Instance.new
+v36 = "ImageButton"
+v35 = v35(v36)
+v36 = "SettingButton"
+v35.Name = v36
+v36 = UDim2.new
+v37 = 0
+v38 = 45
+local v39 = 0
+local v40 = 45
+v36 = v36(v37, v38, v39, v40)
+v35.Size = v36
+v36 = UDim2.new
+v37 = 0.05
+v38 = 0
+v39 = 0.45
+v40 = 0
+v36 = v36(v37, v38, v39, v40)
+v35.Position = v36
+v36 = Color3.fromRGB
+v37 = 20
+v38 = 20
+v39 = 20
+v36 = v36(v37, v38, v39)
+v35.BackgroundColor3 = v36
+v36 = "rbxthumb://type=Asset&id=104077005427988&w=150&h=150"
+v35.Image = v36
+v36 = Enum.ScaleType.Stretch
+v35.ScaleType = v36
+v36 = true
+v35.Active = v36
+v36 = 0
+v35.BorderSizePixel = v36
+v36 = false
+v35.Visible = v36
+v35.Parent = v19
+v36 = Instance.new
+v37 = "UICorner"
+v36 = v36(v37)
+v37 = UDim.new
+v38 = 0.3
+v39 = 0
+v37 = v37(v38, v39)
+v36.CornerRadius = v37
+v36.Parent = v35
+v37 = Instance.new
+v38 = "UIStroke"
+v37 = v37(v38)
+v38 = 2
+v37.Thickness = v38
+v38 = Color3.fromRGB
+v39 = 50
+v40 = 50
+local v41 = 50
+v38 = v38(v39, v40, v41)
+v37.Color = v38
+v38 = Enum.ApplyStrokeMode.Border
+v37.ApplyStrokeMode = v38
+v37.Parent = v35
+v38 = Instance.new
+v39 = "Frame"
+v38 = v38(v39)
+v39 = UDim2.new
+v40 = 0
+v41 = 230
+local v42 = 0
+local v43 = 265
+v39 = v39(v40, v41, v42, v43)
+v38.Size = v39
+v39 = UDim2.new
+v40 = 1
+v41 = 10
+v42 = 0.5
+v43 = -132
+v39 = v39(v40, v41, v42, v43)
+v38.Position = v39
+v39 = Color3.fromRGB
+v40 = 25
+v41 = 25
+v42 = 25
+v39 = v39(v40, v41, v42)
+v38.BackgroundColor3 = v39
+v39 = 0
+v38.BorderSizePixel = v39
+v39 = false
+v38.Visible = v39
+v38.Parent = v35
+v39 = Instance.new
+v40 = "UICorner"
+v39 = v39(v40)
+v40 = UDim.new
+v41 = 0.1
+v42 = 0
+v40 = v40(v41, v42)
+v39.CornerRadius = v40
+v39.Parent = v38
+v40 = Instance.new
+v41 = "UIStroke"
+v40 = v40(v41)
+v41 = 2
+v40.Thickness = v41
+v41 = Color3.fromRGB
+v42 = 60
+v43 = 60
+local v44 = 60
+v41 = v41(v42, v43, v44)
+v40.Color = v41
+v40.Parent = v38
+v41 = Instance.new
+v42 = "TextButton"
+v41 = v41(v42)
+v42 = UDim2.new
+v43 = 0
+v44 = 100
+local v45 = 0
+local v46 = 26
+v42 = v42(v43, v44, v45, v46)
+v41.Size = v42
+v42 = UDim2.new
+v43 = 0.05
+v44 = 0
+v45 = 0
+v46 = 6
+v42 = v42(v43, v44, v45, v46)
+v41.Position = v42
+v42 = Color3.fromRGB
+v43 = 40
+v44 = 40
+v45 = 40
+v42 = v42(v43, v44, v45)
+v41.BackgroundColor3 = v42
+v42 = Color3.new
+v43 = 1
+v44 = 1
+v45 = 1
+v42 = v42(v43, v44, v45)
+v41.TextColor3 = v42
+v42 = Enum.Font.Fantasy
+v41.Font = v42
+v42 = 11
+v41.TextSize = v42
+v42 = "lock buttons"
+v41.Text = v42
+v41.Parent = v38
+v42 = Instance.new
+v43 = "UICorner"
+v42 = v42(v43)
+v43 = UDim.new
+v44 = 0.2
+v45 = 0
+v43 = v43(v44, v45)
+v42.CornerRadius = v43
+v42.Parent = v41
+v43 = Instance.new
+v44 = "TextButton"
+v43 = v43(v44)
+v44 = UDim2.new
+v45 = 0
+v46 = 110
+local v47 = 0
+local v48 = 26
+v44 = v44(v45, v46, v47, v48)
+v43.Size = v44
+v44 = UDim2.new
+v45 = 0.5
+v46 = 0
+v47 = 0
+v48 = 6
+v44 = v44(v45, v46, v47, v48)
+v43.Position = v44
+v44 = Color3.fromRGB
+v45 = 40
+v46 = 40
+v47 = 40
+v44 = v44(v45, v46, v47)
+v43.BackgroundColor3 = v44
+v44 = Color3.new
+v45 = 1
+v46 = 1
+v47 = 1
+v44 = v44(v45, v46, v47)
+v43.TextColor3 = v44
+v44 = Enum.Font.Fantasy
+v43.Font = v44
+v44 = 10
+v43.TextSize = v44
+v44 = "camera follow: on"
+v43.Text = v44
+v43.Parent = v38
+v44 = Instance.new
+v45 = "UICorner"
+v44 = v44(v45)
+v45 = UDim.new
+v46 = 0.2
+v47 = 0
+v45 = v45(v46, v47)
+v44.CornerRadius = v45
+v44.Parent = v43
+v45 = Instance.new
+v46 = "TextButton"
+v45 = v45(v46)
+v46 = UDim2.new
+v47 = 0
+v48 = 100
+local v49 = 0
+local v50 = 26
+v46 = v46(v47, v48, v49, v50)
+v45.Size = v46
+v46 = UDim2.new
+v47 = 0.05
+v48 = 0
+v49 = 0
+v50 = 38
+v46 = v46(v47, v48, v49, v50)
+v45.Position = v46
+v46 = Color3.fromRGB
+v47 = 40
+v48 = 40
+v49 = 40
+v46 = v46(v47, v48, v49)
+v45.BackgroundColor3 = v46
+v46 = Color3.new
+v47 = 1
+v48 = 1
+v49 = 1
+v46 = v46(v47, v48, v49)
+v45.TextColor3 = v46
+v46 = Enum.Font.Fantasy
+v45.Font = v46
+v46 = 11
+v45.TextSize = v46
+v46 = "hide buttons"
+v45.Text = v46
+v45.Parent = v38
+v46 = Instance.new
+v47 = "UICorner"
+v46 = v46(v47)
+v47 = UDim.new
+v48 = 0.2
+v49 = 0
+v47 = v47(v48, v49)
+v46.CornerRadius = v47
+v46.Parent = v45
+v47 = Instance.new
+v48 = "TextButton"
+v47 = v47(v48)
+v48 = UDim2.new
+v49 = 0
+v50 = 110
+local v51 = 0
+local v52 = 26
+v48 = v48(v49, v50, v51, v52)
+v47.Size = v48
+v48 = UDim2.new
+v49 = 0.5
+v50 = 0
+v51 = 0
+v52 = 38
+v48 = v48(v49, v50, v51, v52)
+v47.Position = v48
+v48 = Color3.fromRGB
+v49 = 40
+v50 = 40
+v51 = 40
+v48 = v48(v49, v50, v51)
+v47.BackgroundColor3 = v48
+v48 = Color3.new
+v49 = 1
+v50 = 1
+v51 = 1
+v48 = v48(v49, v50, v51)
+v47.TextColor3 = v48
+v48 = Enum.Font.Fantasy
+v47.Font = v48
+v48 = 8.5
+v47.TextSize = v48
+v48 = "camera lift during laser: on"
+v47.Text = v48
+v47.Parent = v38
+v48 = Instance.new
+v49 = "UICorner"
+v48 = v48(v49)
+v49 = UDim.new
+v50 = 0.2
+v51 = 0
+v49 = v49(v50, v51)
+v48.CornerRadius = v49
+v48.Parent = v47
+v49 = v47.MouseButton1Click
+v51 = function()
+    local v1 = v24
+    local v0 = not v1
+    v24 = v0
+    v0 = v47
+    local v2 = "camera lift during laser: "
+    local v4 = v24
+    if not v4 then goto L_12 end
+    local v3 = "on"
+    goto L_14
+    v3 = "off"
+    ::L_14::
+    v1 = v2 .. v3
+    v0.Text = v1
+    return
+end
+v49:Connect(v51)
+v49 = Instance.new
+v50 = "TextLabel"
+v49 = v49(v50)
+v50 = UDim2.new
+v51 = 0.5
+v52 = 0
+local v53 = 0
+local v54 = 22
+v50 = v50(v51, v52, v53, v54)
+v49.Size = v50
+v50 = UDim2.new
+v51 = 0.05
+v52 = 0
+v53 = 0
+v54 = 70
+v50 = v50(v51, v52, v53, v54)
+v49.Position = v50
+v50 = 1
+v49.BackgroundTransparency = v50
+v50 = Color3.new
+v51 = 1
+v52 = 1
+v53 = 1
+v50 = v50(v51, v52, v53)
+v49.TextColor3 = v50
+v50 = Enum.Font.Fantasy
+v49.Font = v50
+v50 = 10
+v49.TextSize = v50
+v50 = "laser eye offset:"
+v49.Text = v50
+v50 = Enum.TextXAlignment.Left
+v49.TextXAlignment = v50
+v49.Parent = v38
+v50 = Instance.new
+v51 = "TextButton"
+v50 = v50(v51)
+v51 = UDim2.new
+v52 = 0
+v53 = 40
+v54 = 0
+local v55 = 22
+v51 = v51(v52, v53, v54, v55)
+v50.Size = v51
+v51 = UDim2.new
+v52 = 0.55
+v53 = 0
+v54 = 0
+v55 = 70
+v51 = v51(v52, v53, v54, v55)
+v50.Position = v51
+v51 = Color3.fromRGB
+v52 = 40
+v53 = 40
+v54 = 40
+v51 = v51(v52, v53, v54)
+v50.BackgroundColor3 = v51
+v51 = Color3.new
+v52 = 1
+v53 = 1
+v54 = 1
+v51 = v51(v52, v53, v54)
+v50.TextColor3 = v51
+v51 = Enum.Font.Fantasy
+v50.Font = v51
+v51 = 13
+v50.TextSize = v51
+v51 = "▲"
+v50.Text = v51
+v50.Parent = v38
+v51 = Instance.new
+v52 = "UICorner"
+v51 = v51(v52)
+v52 = UDim.new
+v53 = 0.2
+v54 = 0
+v52 = v52(v53, v54)
+v51.CornerRadius = v52
+v51.Parent = v50
+v52 = Instance.new
+v53 = "TextButton"
+v52 = v52(v53)
+v53 = UDim2.new
+v54 = 0
+v55 = 40
+local v56 = 0
+local v57 = 22
+v53 = v53(v54, v55, v56, v57)
+v52.Size = v53
+v53 = UDim2.new
+v54 = 0.75
+v55 = 0
+v56 = 0
+v57 = 70
+v53 = v53(v54, v55, v56, v57)
+v52.Position = v53
+v53 = Color3.fromRGB
+v54 = 40
+v55 = 40
+v56 = 40
+v53 = v53(v54, v55, v56)
+v52.BackgroundColor3 = v53
+v53 = Color3.new
+v54 = 1
+v55 = 1
+v56 = 1
+v53 = v53(v54, v55, v56)
+v52.TextColor3 = v53
+v53 = Enum.Font.Fantasy
+v52.Font = v53
+v53 = 13
+v52.TextSize = v53
+v53 = "▼"
+v52.Text = v53
+v52.Parent = v38
+v53 = Instance.new
+v54 = "UICorner"
+v53 = v53(v54)
+v54 = UDim.new
+v55 = 0.2
+v56 = 0
+v54 = v54(v55, v56)
+v53.CornerRadius = v54
+v53.Parent = v52
+v54 = v50.MouseButton1Click
+v56 = function()
+    local v1 = v25
+    local v0 = v1 + False
+    v25 = v0
+    return
+end
+v54:Connect(v56)
+v54 = v52.MouseButton1Click
+v56 = function()
+    local v1 = v25
+    local v0 = v1 - 0.05
+    v25 = v0
+    return
+end
+v54:Connect(v56)
+v54 = Instance.new
+v55 = "TextButton"
+v54 = v54(v55)
+v55 = UDim2.new
+v56 = 0
+v57 = 100
+local v58 = 0
+local v59 = 26
+v55 = v55(v56, v57, v58, v59)
+v54.Size = v55
+v55 = UDim2.new
+v56 = 0.05
+v57 = 0
+v58 = 0
+v59 = 102
+v55 = v55(v56, v57, v58, v59)
+v54.Position = v55
+v55 = Color3.fromRGB
+v56 = 40
+v57 = 40
+v58 = 40
+v55 = v55(v56, v57, v58)
+v54.BackgroundColor3 = v55
+v55 = Color3.new
+v56 = 1
+v57 = 1
+v58 = 1
+v55 = v55(v56, v57, v58)
+v54.TextColor3 = v55
+v55 = Enum.Font.Fantasy
+v54.Font = v55
+v55 = 11
+v54.TextSize = v55
+v55 = "shiftlock: off"
+v54.Text = v55
+v54.Parent = v38
+v55 = Instance.new
+v56 = "UICorner"
+v55 = v55(v56)
+v56 = UDim.new
+v57 = 0.2
+v58 = 0
+v56 = v56(v57, v58)
+v55.CornerRadius = v56
+v55.Parent = v54
+v56 = v54.MouseButton1Click
+v58 = function()
+    local v1 = v27
+    local v0 = not v1
+    v27 = v0
+    v0 = v54
+    local v2 = "shiftlock: "
+    local v4 = v27
+    if not v4 then goto L_12 end
+    local v3 = "on"
+    goto L_14
+    v3 = "off"
+    ::L_14::
+    v1 = v2 .. v3
+    v0.Text = v1
+    return
+end
+v56:Connect(v58)
+v56 = Instance.new
+v57 = "TextButton"
+v56 = v56(v57)
+v57 = UDim2.new
+v58 = 0
+v59 = 110
+local v60 = 0
+local v61 = 26
+v57 = v57(v58, v59, v60, v61)
+v56.Size = v57
+v57 = UDim2.new
+v58 = 0.5
+v59 = 0
+v60 = 0
+v61 = 102
+v57 = v57(v58, v59, v60, v61)
+v56.Position = v57
+v57 = Color3.fromRGB
+v58 = 40
+v59 = 40
+v60 = 40
+v57 = v57(v58, v59, v60)
+v56.BackgroundColor3 = v57
+v57 = Color3.new
+v58 = 1
+v59 = 1
+v60 = 1
+v57 = v57(v58, v59, v60)
+v56.TextColor3 = v57
+v57 = Enum.Font.Fantasy
+v56.Font = v57
+v57 = 10
+v56.TextSize = v57
+v57 = "laser fling: on"
+v56.Text = v57
+v56.Parent = v38
+v57 = Instance.new
+v58 = "UICorner"
+v57 = v57(v58)
+v58 = UDim.new
+v59 = 0.2
+v60 = 0
+v58 = v58(v59, v60)
+v57.CornerRadius = v58
+v57.Parent = v56
+v58 = v56.MouseButton1Click
+v60 = function()
+    local v1 = v28
+    local v0 = not v1
+    v28 = v0
+    v0 = v56
+    local v2 = "laser fling: "
+    local v4 = v28
+    if not v4 then goto L_12 end
+    local v3 = "on"
+    goto L_14
+    v3 = "off"
+    ::L_14::
+    v1 = v2 .. v3
+    v0.Text = v1
+    v0 = v28
+    if v0 then goto L_24 end
+    v0 = nil
+    laserCurrentTarget = v0
+    ::L_24::
+    return
+end
+v58:Connect(v60)
+v58 = Instance.new
+v59 = "TextLabel"
+v58 = v58(v59)
+v59 = UDim2.new
+v60 = 0.5
+v61 = 0
+local v62 = 0
+local v63 = 22
+v59 = v59(v60, v61, v62, v63)
+v58.Size = v59
+v59 = UDim2.new
+v60 = 0.05
+v61 = 0
+v62 = 0
+v63 = 134
+v59 = v59(v60, v61, v62, v63)
+v58.Position = v59
+v59 = 1
+v58.BackgroundTransparency = v59
+v59 = Color3.new
+v60 = 1
+v61 = 1
+v62 = 1
+v59 = v59(v60, v61, v62)
+v58.TextColor3 = v59
+v59 = Enum.Font.Fantasy
+v58.Font = v59
+v59 = 10
+v58.TextSize = v59
+v59 = "camera X offset:"
+v58.Text = v59
+v59 = Enum.TextXAlignment.Left
+v58.TextXAlignment = v59
+v58.Parent = v38
+v59 = Instance.new
+v60 = "TextButton"
+v59 = v59(v60)
+v60 = UDim2.new
+v61 = 0
+v62 = 40
+v63 = 0
+local v64 = 22
+v60 = v60(v61, v62, v63, v64)
+v59.Size = v60
+v60 = UDim2.new
+v61 = 0.55
+v62 = 0
+v63 = 0
+v64 = 134
+v60 = v60(v61, v62, v63, v64)
+v59.Position = v60
+v60 = Color3.fromRGB
+v61 = 40
+v62 = 40
+v63 = 40
+v60 = v60(v61, v62, v63)
+v59.BackgroundColor3 = v60
+v60 = Color3.new
+v61 = 1
+v62 = 1
+v63 = 1
+v60 = v60(v61, v62, v63)
+v59.TextColor3 = v60
+v60 = Enum.Font.Fantasy
+v59.Font = v60
+v60 = 13
+v59.TextSize = v60
+v60 = "◀"
+v59.Text = v60
+v59.Parent = v38
+v60 = Instance.new
+v61 = "UICorner"
+v60 = v60(v61)
+v61 = UDim.new
+v62 = 0.2
+v63 = 0
+v61 = v61(v62, v63)
+v60.CornerRadius = v61
+v60.Parent = v59
+v61 = Instance.new
+v62 = "TextButton"
+v61 = v61(v62)
+v62 = UDim2.new
+v63 = 0
+v64 = 40
+local v65 = 0
+local v66 = 22
+v62 = v62(v63, v64, v65, v66)
+v61.Size = v62
+v62 = UDim2.new
+v63 = 0.75
+v64 = 0
+v65 = 0
+v66 = 134
+v62 = v62(v63, v64, v65, v66)
+v61.Position = v62
+v62 = Color3.fromRGB
+v63 = 40
+v64 = 40
+v65 = 40
+v62 = v62(v63, v64, v65)
+v61.BackgroundColor3 = v62
+v62 = Color3.new
+v63 = 1
+v64 = 1
+v65 = 1
+v62 = v62(v63, v64, v65)
+v61.TextColor3 = v62
+v62 = Enum.Font.Fantasy
+v61.Font = v62
+v62 = 13
+v61.TextSize = v62
+v62 = "▶"
+v61.Text = v62
+v61.Parent = v38
+v62 = Instance.new
+v63 = "UICorner"
+v62 = v62(v63)
+v63 = UDim.new
+v64 = 0.2
+v65 = 0
+v63 = v63(v64, v65)
+v62.CornerRadius = v63
+v62.Parent = v61
+v63 = v59.MouseButton1Click
+v65 = function()
+    local v1 = v26
+    local v0 = v1 - 0.5
+    v26 = v0
+    return
+end
+v63:Connect(v65)
+v63 = v61.MouseButton1Click
+v65 = function()
+    local v1 = v26
+    local v0 = v1 + False
+    v26 = v0
+    return
+end
+v63:Connect(v65)
+v63 = Instance.new
+v64 = "Frame"
+v63 = v63(v64)
+v64 = UDim2.new
+v65 = 0.9
+v66 = 0
+local v67 = 0
+local v68 = 60
+v64 = v64(v65, v66, v67, v68)
+v63.Size = v64
+v64 = UDim2.new
+v65 = 0.05
+v66 = 0
+v67 = 0
+v68 = 168
+v64 = v64(v65, v66, v67, v68)
+v63.Position = v64
+v64 = 1
+v63.BackgroundTransparency = v64
+v63.Parent = v38
+v64 = function(p0, p1)
+    local v2 = Instance.new
+    local v3 = "TextButton"
+    v2 = v2(v3)
+    v3 = UDim2.new
+    local v4 = 0
+    local v5 = 25
+    local v6 = 0
+    local v7 = 25
+    v3 = v3(v4, v5, v6, v7)
+    v2.Size = v3
+    v2.Position = p1
+    v3 = Color3.fromRGB
+    v4 = 45
+    v5 = 45
+    v6 = 45
+    v3 = v3(v4, v5, v6)
+    v2.BackgroundColor3 = v3
+    v3 = Color3.new
+    v4 = 1
+    v5 = 1
+    v6 = 1
+    v3 = v3(v4, v5, v6)
+    v2.TextColor3 = v3
+    v3 = Enum.Font.Fantasy
+    v2.Font = v3
+    v3 = 16
+    v2.TextSize = v3
+    v2.Text = p0
+    v3 = v63
+    v2.Parent = v3
+    v3 = Instance.new
+    v4 = "UICorner"
+    v3 = v3(v4)
+    v4 = UDim.new
+    v5 = 0.2
+    v6 = 0
+    v4 = v4(v5, v6)
+    v3.CornerRadius = v4
+    v3.Parent = v2
+    return v2
+end
+local v69 = v64
+local v70 = "↑"
+local v71 = UDim2.new
+local v72 = 0.5
+local v73 = -12
+local v74 = 0
+local v75 = 0
+v71 = v71(v72, v73, v74, v75)
+v69 = v69(v70 --[[..top]])
+v65 = v69
+v69 = v64
+v70 = "↓"
+v71 = UDim2.new
+v72 = 0.5
+v73 = -12
+v74 = 0
+v75 = 32
+v71 = v71(v72, v73, v74, v75)
+v69 = v69(v70 --[[..top]])
+v66 = v69
+v69 = v64
+v70 = "←"
+v71 = UDim2.new
+v72 = 0.5
+v73 = -42
+v74 = 0
+v75 = 16
+v71 = v71(v72, v73, v74, v75)
+v69 = v69(v70 --[[..top]])
+v67 = v69
+v68 = v64
+v69 = "→"
+v70 = UDim2.new
+v71 = 0.5
+v72 = 18
+v73 = 0
+v74 = 16
+v70 = v70(v71, v72, v73, v74)
+v68 = v68(v69 --[[..top]])
+v69 = function(p0, p1)
+    local v2 = ipairs
+    local v3 = v22
+    local v4
+    v2, v3, v4 = v2(v3)
+    goto L_54 -- FORGPREP(v2)
+    local v7 = UDim2.new
+    local v10 = v6.Position
+    local v9 = v10.X
+    local v8 = v9.Scale
+    local v12 = v6.Position
+    local v11 = v12.X
+    v10 = v11.Offset
+    v9 = v10 + p0
+    v12 = v6.Position
+    v11 = v12.Y
+    v10 = v11.Scale
+    local v14 = v6.Position
+    local v13 = v14.Y
+    v12 = v13.Offset
+    v11 = v12 + p1
+    v7 = v7(v8, v9, v10, v11)
+    v6.Position = v7
+    ::L_54::
+    v5, v6 = v2(v3, v4)
+    if v5 ~= nil then v4 = v5; goto L_8 end
+    return
+end
+v70 = v65.MouseButton1Click
+v72 = function()
+    local v0 = v69
+    local v1 = 0
+    local v2 = -5
+    v0(v1, v2)
+    return
+end
+v70:Connect(v72)
+v70 = v66.MouseButton1Click
+v72 = function()
+    local v0 = v69
+    local v1 = 0
+    local v2 = 5
+    v0(v1, v2)
+    return
+end
+v70:Connect(v72)
+v70 = v67.MouseButton1Click
+v72 = function()
+    local v0 = v69
+    local v1 = -5
+    local v2 = 0
+    v0(v1, v2)
+    return
+end
+v70:Connect(v72)
+v70 = v68.MouseButton1Click
+v72 = function()
+    local v0 = v69
+    local v1 = 5
+    local v2 = 0
+    v0(v1, v2)
+    return
+end
+v70:Connect(v72)
+v70 = v41.MouseButton1Click
+v72 = function()
+    local v1 = v20
+    local v0 = not v1
+    v20 = v0
+    v0 = v41
+    local v2 = v20
+    if not v2 then goto L_10 end
+    v1 = "unlock buttons"
+    goto L_12
+    v1 = "lock buttons"
+    v0.Text = v1
+    return
+end
+v70:Connect(v72)
+v70 = v43.MouseButton1Click
+v72 = function()
+    local v1 = v21
+    local v0 = not v1
+    v21 = v0
+    v0 = v43
+    local v2 = v21
+    if not v2 then goto L_10 end
+    v1 = "camera follow: on"
+    goto L_12
+    v1 = "camera follow: off"
+    v0.Text = v1
+    return
+end
+v70:Connect(v72)
+v70 = v29
+v71 = v35
+v72 = function()
+    local v0 = v38
+    local v3 = v38
+    local v2 = v3.Visible
+    local v1 = not v2
+    v0.Visible = v1
+    return
+end
+v73 = false
+v70(v71, v72, v73)
+v70 = false
+v71 = nil
+v72 = {}
+v73 = {}
+v74 = false
+v75 = nil
+local v76 = false
+local v77 = 1
+local v78 = false
+local v79 = false
+local v80 = 1
+local v81 = false
+local v82 = true
+local v83 = false
+local v84 = nil
+local v85 = false
+local v86 = nil
+local v87 = 0
+local v88 = {}
+local v92 = 0
+local v93 = 1
+v88[v92] = v93
+v92 = 0.5
+v88[1] = v92
+v92 = 1.5
+v88[2] = v92
+local v89 = {}
+v92 = 0
+v93 = "Normal"
+v89[v92] = v93
+v92 = "Slow"
+v89[1] = v92
+v92 = "Fast"
+v89[2] = v92
+v92 = Color3.fromRGB
+v93 = 0
+local v94 = 255
+local v95 = 0
+v92 = v92(v93, v94, v95)
+local v90 = v92
+local v91 = nil
+v92 = nil
+v93 = nil
+v94 = {}
+v95 = {}
+local v96 = nil
+local v97 = 1
+local v98 = {}
+local v99 = {}
+local v100 = "rbxassetid://126046533185038"
+v99.id = v100
+v100 = "idle V1"
+v99.name = v100
+v100 = {}
+local v101 = "rbxassetid://116874847956719"
+v100.id = v101
+v101 = "idle V2"
+v100.name = v101
+v101 = {}
+local v102 = "rbxassetid://96251694399659"
+v101.id = v102
+v102 = "idle V3"
+v101.name = v102
+v102 = {}
+local v103 = "rbxassetid://70950173927129"
+v102.id = v103
+v103 = "idle V4"
+v102.name = v103
+v98[1] = v99
+v98[2] = v100
+v98[3] = v101
+v98[4] = v102
+local v120 = v98[1]
+v99 = v120.id
+v100 = {}
+v120 = {}
+local v121 = "rbxassetid://114833664438028"
+v120.id = v121
+v121 = "Fly"
+v120.name = v121
+v100[1] = v120
+v101 = false
+v102 = false
+v103 = false
+local v104 = 0
+local v105 = 0
+local v106 = {}
+local v107 = nil
+local v108 = nil
+local v109 = nil
+local v110 = nil
+local v111 = false
+local v112 = nil
+local v113 = nil
+local v114 = 0
+local v115 = 0
+local v116 = {}
+local v117 = nil
+local v118 = 0
+local v119 = 0
+v120 = nil
+v121 = nil
+local v122 = nil
+local v123 = nil
+local v124 = function(p0)
+    local v1 = false
+    local v3 = v12
+    local v2 = v3.ChatVersion
+    v3 = Enum.ChatVersion.TextChatService
+    if v2 ~= v3 then goto L_37 end
+    v2 = v12
+    local v4 = "TextChannels"
+    v2 = v2:FindFirstChild(v4)
+    if not v2 then goto L_30 end
+    v3 = v12
+    v2 = v3.TextChannels
+    v4 = "RBXGeneral"
+    v2 = v2:FindFirstChild(v4)
+    ::L_30::
+    if not v2 then goto L_37 end
+    local v5 = p0
+    v2:SendAsync(v5)
+    v1 = true
+    ::L_37::
+    if v1 then goto L_94 end
+    v2 = v4
+    v4 = "SayMessageRequest"
+    v5 = true
+    v2 = v2:FindFirstChild(v4, v5)
+    if not v2 then goto L_61 end
+    v5 = "RemoteEvent"
+    v3 = v2:IsA(v5)
+    if not v3 then goto L_61 end
+    v5 = p0
+    local v6 = "All"
+    v2:FireServer(v5, v6)
+    ::L_61::
+    v4 = v6
+    v3 = v4.Character
+    if not v3 then goto L_94 end
+    v4 = v6
+    v3 = v4.Character
+    v5 = "Head"
+    v3 = v3:FindFirstChild(v5)
+    if not v3 then goto L_94 end
+    v3 = v13
+    local v7 = v6
+    v6 = v7.Character
+    v5 = v6.Head
+    v6 = p0
+    v7 = Enum.ChatColor.White
+    v3:Chat(v5, v6, v7)
+    ::L_94::
+    return
+end
+local v125 = function()
+    local v0 = v84
+    if not v0 then goto L_8 end
+    v0 = v84
+    v0:Disconnect()
+    ::L_8::
+    local v1 = v1
+    v0 = v1.Heartbeat
+    local v2 = function()
+        local v0 = v83
+        if v0 then goto L_4 end
+        return
+        ::L_4::
+        local v1 = v6
+        v0 = v1.Character
+        v1 = v0
+        if not v1 then goto L_16 end
+        local v3 = "HumanoidRootPart"
+        v1 = v0:FindFirstChild(v3)
+        ::L_16::
+        if v1 then goto L_18 end
+        return
+        local v2 = task.spawn
+        v3 = function()
+            local v1 = v1
+            local v0 = v1.Velocity
+            v1 = v1
+            local v2 = Vector3.new
+            local v3 = 450000000
+            local v4 = 4500000000
+            local v5 = 450000000
+            v2 = v2(v3, v4, v5)
+            v1.Velocity = v2
+            v2 = v1
+            v1 = v2.RenderStepped
+            v1:Wait()
+            v1 = v1
+            if not v1 then goto L_31 end
+            v1 = v1
+            v1.Velocity = v0
+            ::L_31::
+            return
+        end
+        v2(v3)
+        return
+    end
+    v0 = v0:Connect(v2)
+    v84 = v0
+    return
+end
+local v126 = function()
+    local v0 = v84
+    if not v0 then goto L_10 end
+    v0 = v84
+    v0:Disconnect()
+    v0 = nil
+    v84 = v0
+    ::L_10::
+    return
+end
+local v127 = game.PlaceId
+if v127 == 189707 then goto L_2218 end
+local v128 = print
+local v129 = "Error not found natural disasters survival game!"
+v128(v129)
+goto L_2263
+v128 = game
+local v130 = "RunService"
+v128 = v128:GetService(v130)
+v129 = v128.Heartbeat
+v130 = v128.RenderStepped
+local v131 = game.Players.LocalPlayer
+local v132 = Vector3.zero
+local v133 = function(p0)
+    local v3 = "HumanoidRootPart"
+    local v1 = p0:WaitForChild(v3)
+    if not v1 then goto L_21 end
+    local v2 = nil
+    v3 = v129
+    local v5 = function()
+        local v1 = v1
+        local v0 = v1.Parent
+        if v0 then goto L_11 end
+        v0 = v2
+        v0:Disconnect()
+        ::L_11::
+        v1 = v1
+        v0 = v1.AssemblyLinearVelocity
+        v1 = v1
+        local v2 = v132
+        v1.AssemblyLinearVelocity = v2
+        v1 = v130
+        v1:Wait()
+        v1 = v1
+        v1.AssemblyLinearVelocity = v0
+        return
+    end
+    v3 = v3:Connect(v5)
+    v2 = v3
+    ::L_21::
+    return
+end
+local v134 = v131.Character
+if not v134 then goto L_2255 end
+v134 = v133
+local v135 = v131.Character
+v134(v135)
+v134 = v131.CharacterAdded
+local v136 = v133
+v134:Connect(v136)
+::L_2263::
+v128 = function(p0, p1, p2, p3)
+    local v4 = task.spawn
+    local v5 = function()
+        local v2 = 15
+        local v3 = p3
+        local v1 = v2 * v3
+        local v0 = math.floor
+        v0 = v0(v1)
+        v3 = 1
+        v1 = v0
+        v2 = 1
+        if (v2 > 0 and v3 > v1) or (v2 <= 0 and v3 < v1) then goto L_178 end
+        ::L_13::
+        local v7 = v3 / v0
+        local v6 = v7 * b'\x8e.\xc3\x1c'
+        local v4 = v6 * b'\x8e.\xc3\x1c'
+        v6 = math.random
+        v7 = 4
+        local v8 = 12
+        v6 = v6(v7, v8)
+        v7 = p3
+        local v5 = v6 * v7
+        local v9 = Vector3.new
+        local v12 = v4
+        local v11 = math.cos
+        v11 = v11(v12)
+        local v10 = v11 * v5
+        v11 = 0
+        local v14 = v4
+        local v13 = math.sin
+        v13 = v13(v14)
+        v12 = v13 * v5
+        v9 = v9(v10, v11, v12)
+        v6 = v9
+        v10 = math.random
+        v11 = 100
+        v12 = 300
+        v10 = v10(v11, v12)
+        v9 = v10 / 0
+        v10 = p3
+        v7 = v9 * v10
+        v8 = Instance.new
+        v9 = "Part"
+        v8 = v8(v9)
+        v9 = Vector3.new
+        v10 = v7
+        v11 = v7
+        v12 = v7
+        v9 = v9(v10, v11, v12)
+        v8.Size = v9
+        v11 = p0
+        v10 = v11 + v6
+        v11 = Vector3.new
+        v12 = 0
+        v13 = -1
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v9 = v10 + v11
+        v8.Position = v9
+        v9 = p1
+        v8.Color = v9
+        v9 = p2
+        v8.Material = v9
+        v9 = false
+        v8.CanCollide = v9
+        v9 = false
+        v8.Anchored = v9
+        v9 = workspace
+        v8.Parent = v9
+        v10 = 30
+        v11 = p3
+        v9 = v10 * v11
+        v11 = Vector3.new
+        v12 = 0
+        v13 = v9
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v13 = v6.Unit
+        local v15 = 10
+        local v16 = p3
+        v14 = v15 * v16
+        v12 = v13 * v14
+        v10 = v11 + v12
+        v8.AssemblyLinearVelocity = v10
+        v11 = Vector3.new
+        v12 = math.random
+        v13 = -20
+        v14 = 20
+        v12 = v12(v13, v14)
+        v13 = math.random
+        v14 = -20
+        v15 = 20
+        v13 = v13(v14, v15)
+        v14 = math.random
+        v15 = -20
+        v16 = 20
+        v14 = v14(v15, v16)
+        v11 = v11(v12 --[[..top]])
+        v8.AssemblyAngularVelocity = v11
+        v11 = v10
+        v13 = v8
+        v14 = 2.5
+        v11:AddItem(v13, v14)
+        v11 = task.spawn
+        v12 = function()
+            local v0 = task.wait
+            local v1 = 1.5
+            v0(v1)
+            v0 = v11
+            local v2 = v8
+            local v3 = TweenInfo.new
+            local v4 = 1
+            v3 = v3(v4)
+            v4 = {}
+            local v5 = 1
+            v4.Transparency = v5
+            v0 = v0:Create(v2, v3, v4)
+            v0:Play()
+            return
+        end
+        v11(v12)
+        v3 = v3 + v2
+        if (v2 > 0 and v3 <= v1) or (v2 <= 0 and v3 >= v1) then goto L_13 end
+        ::L_178::
+        return
+    end
+    v4(v5)
+    return
+end
+v129 = function(p0, p1)
+    local v4 = v9
+    local v2 = v4.CurrentCamera
+    local v3 = tick
+    v3 = v3()
+    v4 = task.spawn
+    local v5 = function()
+        local v1 = tick
+        v1 = v1()
+        local v2 = v3
+        local v0 = v1 - v2
+        v1 = p1
+        if not (v0 < v1) then goto L_70 end
+        v0 = Vector3.new
+        local v3 = math.random
+        local v4 = -100
+        local v5 = 100
+        v3 = v3(v4, v5)
+        v2 = v3 / 0
+        v3 = p0
+        v1 = v2 * v3
+        v4 = math.random
+        v5 = -100
+        local v6 = 100
+        v4 = v4(v5, v6)
+        v3 = v4 / 0
+        v4 = p0
+        v2 = v3 * v4
+        v5 = math.random
+        v6 = -100
+        local v7 = 100
+        v5 = v5(v6, v7)
+        v4 = v5 / 0
+        v5 = p0
+        v3 = v4 * v5
+        v0 = v0(v1, v2, v3)
+        v1 = v2
+        v4 = v2
+        v3 = v4.CFrame
+        v4 = CFrame.new
+        v5 = v0
+        v4 = v4(v5)
+        v2 = v3 * v4
+        v1.CFrame = v2
+        v2 = v1
+        v1 = v2.RenderStepped
+        v1:Wait()
+        goto L_1
+        ::L_70::
+        return
+    end
+    v4(v5)
+    return
+end
+v130 = function()
+    local v1 = v9
+    local v0 = v1.CurrentCamera
+    v1 = task.spawn
+    local v2 = function()
+        local v0 = task.wait
+        local v1 = 0.5
+        v0(v1)
+        ::L_7::
+        v0 = v74
+        if not v0 then goto L_75 end
+        v0 = v80
+        if v0 ~= 3 then goto L_75 end
+        v0 = v78
+        if v0 then goto L_75 end
+        local v2 = v77
+        v1 = v2 / 0
+        v0 = v1 * b'\x97.\xc4\x1f'
+        v2 = 0.5
+        v1 = v2 + v0
+        v2 = Vector3.new
+        local v5 = math.random
+        local v6 = -100
+        local v7 = 100
+        v5 = v5(v6, v7)
+        local v4 = v5 / 0
+        local v3 = v4 * v1
+        v6 = math.random
+        v7 = -100
+        local v8 = 100
+        v6 = v6(v7, v8)
+        v5 = v6 / 0
+        v4 = v5 * v1
+        v7 = math.random
+        v8 = -100
+        local v9 = 100
+        v7 = v7(v8, v9)
+        v6 = v7 / 0
+        v5 = v6 * v1
+        v2 = v2(v3, v4, v5)
+        v3 = v0
+        v6 = v0
+        v5 = v6.CFrame
+        v6 = CFrame.new
+        v7 = v2
+        v6 = v6(v7)
+        v4 = v5 * v6
+        v3.CFrame = v4
+        v4 = v1
+        v3 = v4.RenderStepped
+        v3:Wait()
+        goto L_7
+        ::L_75::
+        return
+    end
+    v1(v2)
+    return
+end
+v131 = function()
+    local v1 = v9
+    local v0 = v1.CurrentCamera
+    v1 = task.spawn
+    local v2 = function()
+        local v0 = 0
+        return
+    end
+    v1(v2)
+    return
+end
+v132 = function(p0)
+    local v1 = p0 or 0.4
+    local v2 = pairs
+    local v3 = v95
+    local v4
+    v2, v3, v4 = v2(v3)
+    goto L_14 -- FORGPREP_INEXT(v2)
+    ::L_9::
+    local v9 = v1
+    v6:Stop(v9)
+    ::L_14::
+    v5, v6 = v2(v3, v4)
+    if v5 ~= nil then v4 = v5; goto L_9 end
+    v2 = v96
+    if not v2 then goto L_35 end
+    v2 = coroutine.status
+    v3 = v96
+    v2 = v2(v3)
+    if v2 == "dead" then goto L_33 end
+    v3 = task.cancel
+    v4 = v96
+    v3(v4)
+    ::L_33::
+    v3 = nil
+    v96 = v3
+    ::L_35::
+    v2 = {}
+    v95 = v2
+    return
+end
+v133 = function(p0, p1, p2)
+    local v4 = v6
+    local v3 = v4.Character
+    v4 = v3
+    if not v4 then goto L_13 end
+    local v6 = "Humanoid"
+    v4 = v3:FindFirstChildOfClass(v6)
+    ::L_13::
+    if v4 then goto L_15 end
+    return
+    ::L_15::
+    local v5 = p2 or b"\xa0'\xd6\x06\x85\xebV\xc4\xbb"
+    v6 = Instance.new
+    local v7 = "Animation"
+    v6 = v6(v7)
+    v6.AnimationId = p0
+    local v9 = v6
+    v7 = v4:LoadAnimation(v9)
+    v7.Looped = p1
+    local v10 = v5
+    v7:Play(v10)
+    v9 = v95
+    v10 = v7
+    local v8 = table.insert
+    v8(v9, v10)
+    return v7
+end
+v134 = Instance.new
+v135 = "Frame"
+v134 = v134(v135)
+v135 = "ActionButtons"
+v134.Name = v135
+v135 = UDim2.new
+v136 = 0
+local v137 = 400
+local v138 = 0
+local v139 = 400
+v135 = v135(v136, v137, v138, v139)
+v134.Size = v135
+v135 = UDim2.new
+v136 = 1
+v137 = -420
+v138 = 0
+v139 = 50
+v135 = v135(v136, v137, v138, v139)
+v134.Position = v135
+v135 = 1
+v134.BackgroundTransparency = v135
+v135 = false
+v134.Visible = v135
+v134.Parent = v19
+v135 = Instance.new
+v136 = "Frame"
+v135 = v135(v136)
+v136 = "UtilityButtons"
+v135.Name = v136
+v136 = UDim2.new
+v137 = 0
+v138 = 310
+v139 = 0
+local v140 = 100
+v136 = v136(v137, v138, v139, v140)
+v135.Size = v136
+v136 = UDim2.new
+v137 = 1
+v138 = -310
+v139 = 0
+v140 = 20
+v136 = v136(v137, v138, v139, v140)
+v135.Position = v136
+v136 = 1
+v135.BackgroundTransparency = v136
+v136 = false
+v135.Visible = v136
+v135.Parent = v19
+v136 = function(p0, p1, p2, p3, p4)
+    local v5 = Instance.new
+    local v6 = "ImageButton"
+    v5 = v5(v6)
+    v5.Name = p0
+    v6 = UDim2.new
+    local v7 = 0
+    local v8 = 45
+    local v9 = 0
+    local v10 = 45
+    v6 = v6(v7, v8, v9, v10)
+    v5.Size = v6
+    v5.Position = p1
+    v6 = Color3.fromRGB
+    v7 = 30
+    v8 = 30
+    v9 = 30
+    v6 = v6(v7, v8, v9)
+    v5.BackgroundColor3 = v6
+    v6 = 0
+    v5.BorderSizePixel = v6
+    v6 = true
+    v5.Active = v6
+    v6 = true
+    v5.AutoButtonColor = v6
+    v6 = p4
+    if v6 then goto L_52 end
+    v6 = v134
+    v5.Parent = v6
+    v7 = v22
+    v8 = v5
+    v6 = table.insert
+    v6(v7, v8)
+    v6 = Instance.new
+    v7 = "UICorner"
+    v6 = v6(v7)
+    v7 = UDim.new
+    v8 = 0.3
+    v9 = 0
+    v7 = v7(v8, v9)
+    v6.CornerRadius = v7
+    v6.Parent = v5
+    v7 = Instance.new
+    v8 = "UIStroke"
+    v7 = v7(v8)
+    v8 = 2
+    v7.Thickness = v8
+    v8 = Color3.fromRGB
+    v9 = 60
+    v10 = 60
+    local v11 = 60
+    v8 = v8(v9, v10, v11)
+    v7.Color = v8
+    v8 = Enum.ApplyStrokeMode.Border
+    v7.ApplyStrokeMode = v8
+    v7.Parent = v5
+    if not p2 then goto L_124 end
+    v9 = "rbxthumb://type=Asset&id="
+    v10 = p2
+    v11 = "&w=150&h=150"
+    v8 = v9 .. v10 .. v11
+    v5.Image = v8
+    v8 = Instance.new
+    v9 = "TextLabel"
+    v8 = v8(v9)
+    v9 = UDim2.new
+    v10 = 1
+    v11 = 0
+    local v12 = 1
+    local v13 = 0
+    v9 = v9(v10, v11, v12, v13)
+    v8.Size = v9
+    v9 = 1
+    v8.BackgroundTransparency = v9
+    v9 = Color3.new
+    v10 = 1
+    v11 = 1
+    v12 = 1
+    v9 = v9(v10, v11, v12)
+    v8.TextColor3 = v9
+    v9 = Enum.Font.Fantasy
+    v8.Font = v9
+    v9 = 8
+    v8.TextSize = v9
+    v9 = true
+    v8.TextWrapped = v9
+    v9 = p3 or b'\xaa!\xc4\x00\x85\xe6A\xc4'
+    v8.Text = v9
+    v8.Parent = v5
+    v9 = v5
+    v10 = v7
+    return v9, v10
+end
+v137 = nil
+v138 = nil
+v139 = nil
+v140 = nil
+local v141 = nil
+local v142 = nil
+local v143 = nil
+local v144 = nil
+local v145 = false
+local v146 = false
+local v147 = function()
+    local v0 = function(p0)
+        if not p0 then goto L_9 end
+        local v1 = pcall
+        local v2 = function()
+            local v0 = p0
+            local v2 = 0
+            v0:Stop(v2)
+            return
+        end
+        v1(v2)
+        ::L_9::
+        return
+    end
+    local v1 = v137
+    if not v1 then goto L_11 end
+    local v2 = pcall
+    local v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_11::
+    v1 = v138
+    if not v1 then goto L_20 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_20::
+    v1 = v139
+    if not v1 then goto L_29 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_29::
+    v1 = v140
+    if not v1 then goto L_38 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_38::
+    v1 = v141
+    if not v1 then goto L_47 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_47::
+    v1 = v142
+    if not v1 then goto L_56 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_56::
+    v1 = v143
+    if not v1 then goto L_65 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_65::
+    v1 = v144
+    if not v1 then goto L_74 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v2 = 0
+        v0:Stop(v2)
+        return
+    end
+    v2(v3)
+    ::L_74::
+    v1 = nil
+    v137 = v1
+    v1 = nil
+    v138 = v1
+    v1 = nil
+    v139 = v1
+    v1 = nil
+    v140 = v1
+    v1 = nil
+    v141 = v1
+    v1 = nil
+    v142 = v1
+    v1 = nil
+    v143 = v1
+    v1 = nil
+    v144 = v1
+    v1 = false
+    v146 = v1
+    v1 = false
+    v145 = v1
+    return
+end
+local v148 = function()
+    local v0 = v102
+    if v0 then goto L_6 end
+    v0 = v78
+    if v0 then goto L_6 end
+    goto L_7
+    ::L_6::
+    return
+    ::L_7::
+    v0 = true
+    v102 = v0
+    local v1 = v6
+    v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_21 end
+    local v3 = "Humanoid"
+    v1 = v0:FindFirstChildOfClass(v3)
+    ::L_21::
+    local v2 = v1
+    if not v2 then goto L_29 end
+    local v4 = "Animator"
+    v2 = v1:FindFirstChildOfClass(v4)
+    ::L_29::
+    if v2 then goto L_33 end
+    v3 = false
+    v102 = v3
+    return
+    ::L_33::
+    v3 = v137
+    if not v3 then goto L_41 end
+    v3 = v137
+    local v5 = 0.3
+    v3:Stop(v5)
+    ::L_41::
+    v3 = v138
+    if not v3 then goto L_49 end
+    v3 = v138
+    v5 = 0.3
+    v3:Stop(v5)
+    ::L_49::
+    v3 = v139
+    if not v3 then goto L_57 end
+    v3 = v139
+    v5 = 0.3
+    v3:Stop(v5)
+    ::L_57::
+    v3 = v140
+    if not v3 then goto L_65 end
+    v3 = v140
+    v5 = 0.3
+    v3:Stop(v5)
+    ::L_65::
+    v3 = v141
+    if not v3 then goto L_73 end
+    v3 = v141
+    v5 = 0.3
+    v3:Stop(v5)
+    ::L_73::
+    v3 = v142
+    if not v3 then goto L_81 end
+    v3 = v142
+    v5 = 0.3
+    v3:Stop(v5)
+    ::L_81::
+    v3 = v143
+    if not v3 then goto L_89 end
+    v3 = v143
+    v5 = 0.3
+    v3:Stop(v5)
+    v3 = Instance.new
+    v4 = "Animation"
+    v3 = v3(v4)
+    v4 = "rbxassetid://110979677723900"
+    v3.AnimationId = v4
+    local v6 = v3
+    v4 = v2:LoadAnimation(v6)
+    v144 = v4
+    v4 = v144
+    v5 = Enum.AnimationPriority.Action4
+    v4.Priority = v5
+    v4 = v144
+    v5 = false
+    v4.Looped = v5
+    v4 = v144
+    v6 = 0.3
+    v4:Play(v6)
+    v4 = v144
+    v5 = 3
+    v4.TimePosition = v5
+    v4 = v144
+    v6 = 6
+    v4:AdjustSpeed(v6)
+    v5 = 0
+    local v9 = v144
+    local v8 = v9.Length
+    local v7 = v8 - b"\xa0'\xd6\x06\x85\xebV\xc4\xf0"
+    v6 = v7 / 0
+    v4 = math.max
+    v4 = v4(v5, v6)
+    v5 = task.wait
+    v6 = v4
+    v5(v6)
+    v5 = false
+    v102 = v5
+    return
+end
+local v149 = function()
+    local v0 = Instance.new
+    local v1 = "Part"
+    v0 = v0(v1)
+    v1 = Vector3.new
+    local v2 = 0.05
+    local v3 = 0.05
+    local v4 = 0.05
+    v1 = v1(v2, v3, v4)
+    v0.Size = v1
+    v1 = true
+    v0.Anchored = v1
+    v1 = false
+    v0.CanCollide = v1
+    v1 = 1
+    v0.Transparency = v1
+    v1 = false
+    v0.CastShadow = v1
+    v1 = v9
+    v0.Parent = v1
+    v3 = Instance.new
+    v4 = "Attachment"
+    local v5 = v0
+    v3 = v3(v4, v5)
+    v1 = v3
+    v2 = Instance.new
+    v3 = "Part"
+    v2 = v2(v3)
+    v3 = Vector3.new
+    v4 = 0.05
+    v5 = 0.05
+    local v6 = 0.05
+    v3 = v3(v4, v5, v6)
+    v2.Size = v3
+    v3 = true
+    v2.Anchored = v3
+    v3 = false
+    v2.CanCollide = v3
+    v3 = 1
+    v2.Transparency = v3
+    v3 = false
+    v2.CastShadow = v3
+    v3 = v9
+    v2.Parent = v3
+    v3 = Instance.new
+    v4 = "Attachment"
+    v5 = v2
+    v3 = v3(v4, v5)
+    v4 = function(p0, p1, p2, p3, p4)
+        local v5 = Instance.new
+        local v6 = "Beam"
+        local v7 = v0
+        v5 = v5(v6, v7)
+        v6 = v1
+        v5.Attachment0 = v6
+        v6 = v3
+        v5.Attachment1 = v6
+        v6 = 1
+        v5.LightEmission = v6
+        v6 = 0
+        v5.LightInfluence = v6
+        v6 = true
+        v5.FaceCamera = v6
+        v6 = 1
+        v5.Segments = v6
+        v5.Width0 = p0
+        v5.Width1 = p1
+        v6 = ColorSequence.new
+        v7 = p4
+        v6 = v6(v7)
+        v5.Color = v6
+        v6 = NumberSequence.new
+        v7 = {}
+        local v8 = NumberSequenceKeypoint.new
+        local v9 = 0
+        local v10 = p2
+        v8 = v8(v9, v10)
+        v9 = NumberSequenceKeypoint.new
+        v10 = 1
+        local v11 = p3
+        v9 = v9(v10, v11)
+        -- SETLIST v7[1..] = v8..top
+        v6 = v6(v7)
+        v5.Transparency = v6
+        return
+    end
+    v5 = v4
+    v6 = 0.09
+    local v7 = 0.04
+    local v8 = 0
+    local v9 = 0
+    local v10 = {}
+    local v11 = ColorSequenceKeypoint.new
+    local v12 = 0
+    local v13 = Color3.fromRGB
+    local v14 = 255
+    local v15 = 255
+    local v16 = 220
+    v13 = v13(v14, v15, v16)
+    v11 = v11(v12 --[[..top]])
+    v12 = ColorSequenceKeypoint.new
+    v13 = 0.04
+    v14 = Color3.fromRGB
+    v15 = 255
+    v16 = 40
+    local v17 = 40
+    v14 = v14(v15, v16, v17)
+    v12 = v12(v13 --[[..top]])
+    v13 = ColorSequenceKeypoint.new
+    v14 = 1
+    v15 = Color3.fromRGB
+    v16 = 160
+    v17 = 0
+    local v18 = 0
+    v15 = v15(v16, v17, v18)
+    v13 = v13(v14 --[[..top]])
+    -- SETLIST v10[1..] = v11..top
+    v5(v6, v7, v8, v9, v10)
+    v5 = v4
+    v6 = 0.5
+    v7 = 0.15
+    v8 = 0.25
+    v9 = 0.88
+    v10 = {}
+    v11 = ColorSequenceKeypoint.new
+    v12 = 0
+    v13 = Color3.fromRGB
+    v14 = 255
+    v15 = 50
+    v16 = 50
+    v13 = v13(v14, v15, v16)
+    v11 = v11(v12 --[[..top]])
+    v12 = ColorSequenceKeypoint.new
+    v13 = 0.5
+    v14 = Color3.fromRGB
+    v15 = 220
+    v16 = 0
+    v17 = 0
+    v14 = v14(v15, v16, v17)
+    v12 = v12(v13 --[[..top]])
+    v13 = ColorSequenceKeypoint.new
+    v14 = 1
+    v15 = Color3.fromRGB
+    v16 = 140
+    v17 = 0
+    v18 = 0
+    v15 = v15(v16, v17, v18)
+    v13 = v13(v14 --[[..top]])
+    -- SETLIST v10[1..] = v11..top
+    v5(v6, v7, v8, v9, v10)
+    v5 = v4
+    v6 = 1.1
+    v7 = 0.3
+    v8 = 0.65
+    v9 = 1
+    v10 = {}
+    v11 = ColorSequenceKeypoint.new
+    v12 = 0
+    v13 = Color3.fromRGB
+    v14 = 255
+    v15 = 0
+    v16 = 0
+    v13 = v13(v14, v15, v16)
+    v11 = v11(v12 --[[..top]])
+    v12 = ColorSequenceKeypoint.new
+    v13 = 1
+    v14 = Color3.fromRGB
+    v15 = 255
+    v16 = 0
+    v17 = 0
+    v14 = v14(v15, v16, v17)
+    v12 = v12(v13 --[[..top]])
+    -- SETLIST v10[1..] = v11..top
+    v5(v6, v7, v8, v9, v10)
+    v5 = {}
+    v5.origin = v0
+    v5.endpoint = v2
+    return v5
+end
+local v150 = function()
+    local v0 = v149
+    v0 = v0()
+    v107 = v0
+    v0 = v149
+    v0 = v0()
+    v108 = v0
+    return
+end
+local v151 = function()
+    local v0 = v107
+    if not v0 then goto L_21 end
+    local v1 = v107
+    v0 = v1.origin
+    v0:Destroy()
+    v1 = v107
+    v0 = v1.endpoint
+    v0:Destroy()
+    v0 = nil
+    v107 = v0
+    ::L_21::
+    v0 = v108
+    if not v0 then goto L_41 end
+    v1 = v108
+    v0 = v1.origin
+    v0:Destroy()
+    v1 = v108
+    v0 = v1.endpoint
+    v0:Destroy()
+    v0 = nil
+    v108 = v0
+    ::L_41::
+    return
+end
+local v152 = function()
+    local v0 = RaycastParams.new
+    v0 = v0()
+    local v1 = Enum.RaycastFilterType.Exclude
+    v0.FilterType = v1
+    local v3 = v6
+    v1 = v3.Character
+    local v2 = {}
+    if not v1 then goto L_27 end
+    local v4 = v2
+    local v5 = v1
+    v3 = table.insert
+    v3(v4, v5)
+    ::L_27::
+    v3 = v107
+    if not v3 then goto L_49 end
+    local v6 = v107
+    v5 = v6.origin
+    v4 = v2
+    v3 = table.insert
+    v3(v4, v5)
+    v6 = v107
+    v5 = v6.endpoint
+    v4 = v2
+    v3 = table.insert
+    v3(v4, v5)
+    ::L_49::
+    v3 = v108
+    if not v3 then goto L_71 end
+    v6 = v108
+    v5 = v6.origin
+    v4 = v2
+    v3 = table.insert
+    v3(v4, v5)
+    v6 = v108
+    v5 = v6.endpoint
+    v4 = v2
+    v3 = table.insert
+    v3(v4, v5)
+    v0.FilterDescendantsInstances = v2
+    return v0
+end
+local v153 = function(p0)
+    local v2 = v106
+    local v1 = v2[p0]
+    if not v1 then goto L_5 end
+    return
+    ::L_5::
+    v1 = v106
+    v2 = true
+    v1[p0] = v2
+    local v3 = "Humanoid"
+    v1 = p0:FindFirstChildOfClass(v3)
+    if not v1 then goto L_36 end
+    v2 = v1.Health
+    v3 = 0
+    if not (v3 < v2) then goto L_36 end
+    v2 = v0
+    local v4 = p0
+    v2 = v2:GetPlayerFromCharacter(v4)
+    if v2 then goto L_36 end
+    v2 = 0
+    v1.Health = v2
+    p0:BreakJoints()
+    v2 = task.delay
+    v3 = 0.5
+    v4 = function()
+        local v0 = v106
+        local v1 = p0
+        local v2 = nil
+        v0[v1] = v2
+        return
+    end
+    v2(v3, v4)
+    return
+end
+local v154 = function(p0)
+    if not p0 then goto L_9 end
+    local v1 = v6
+    if p0 == v1 then goto L_9 end
+    v1 = p0.Character
+    if v1 then goto L_11 end
+    ::L_9::
+    v1 = false
+    return v1
+    ::L_11::
+    local v2 = v116
+    v1 = v2[p0]
+    if not v1 then goto L_27 end
+    v2 = tick
+    v2 = v2()
+    local v4 = v116
+    local v3 = v4[p0]
+    v1 = v2 - v3
+    v2 = 8
+    if not (v1 < v2) then goto L_27 end
+    v1 = false
+    return v1
+    v1 = p0.Character
+    local v7 = "HumanoidRootPart"
+    local v5 = v1:FindFirstChild(v7)
+    v2 = v5
+    v7 = "Humanoid"
+    v5 = v1:FindFirstChildOfClass(v7)
+    v3 = v5
+    local v6 = "BodyEffects"
+    v4 = v1:FindFirstChild(v6)
+    if not v2 then goto L_58 end
+    if not v3 then goto L_58 end
+    v5 = v3.Health
+    v6 = 2
+    if not (v5 < v6) then goto L_60 end
+    ::L_58::
+    v5 = false
+    return v5
+    v7 = "ForceField"
+    v5 = v1:FindFirstChildOfClass(v7)
+    if not v5 then goto L_69 end
+    v5 = false
+    return v5
+    ::L_69::
+    v5 = v4
+    if not v5 then goto L_84 end
+    v7 = "K.O"
+    v5 = v4:FindFirstChild(v7)
+    if v5 then goto L_84 end
+    v7 = "KO"
+    v5 = v4:FindFirstChild(v7)
+    ::L_84::
+    if not v5 then goto L_92 end
+    v6 = v5.Value
+    if v6 == nil then goto L_92 end
+    v6 = false
+    return v6
+    ::L_92::
+    v7 = v6
+    v6 = v7.Character
+    v7 = v6
+    if not v7 then goto L_104 end
+    local v9 = "HumanoidRootPart"
+    v7 = v6:FindFirstChild(v9)
+    ::L_104::
+    if v7 then goto L_107 end
+    local v8 = false
+    return v8
+    local v10 = v7.Position
+    local v11 = v2.Position
+    v9 = v10 - v11
+    v8 = v9.Magnitude
+    v9 = 1000
+    if not (v9 < v8) then goto L_122 end
+    v8 = false
+    return v8
+    ::L_122::
+    v8 = true
+    return v8
+end
+local v155 = nil
+local v156 = function()
+    local v0 = v155
+    if not v0 then goto L_8 end
+    v0 = v155
+    v0:Disconnect()
+    ::L_8::
+    local v1 = v1
+    v0 = v1.Heartbeat
+    local v2 = function()
+        local v1 = v6
+        local v0 = v1.Character
+        v1 = v0
+        if not v1 then goto L_14 end
+        local v6 = "HumanoidRootPart"
+        local v4 = v0:FindFirstChild(v6)
+        v1 = v4
+        ::L_14::
+        local v2 = v0
+        if not v2 then goto L_23 end
+        v6 = "Humanoid"
+        v4 = v0:FindFirstChildOfClass(v6)
+        v2 = v4
+        ::L_23::
+        v4 = v9
+        local v3 = v4.CurrentCamera
+        if not v1 then goto L_30 end
+        if not v2 then goto L_30 end
+        if v3 then goto L_31 end
+        ::L_30::
+        return
+        v4 = v1.CFrame
+        local v5 = v1.Velocity
+        v6 = v1.RotVelocity
+        local v7 = v4
+        local v8 = false
+        local v9 = v113
+        if not v9 then goto L_252 end
+        local v10 = v113
+        v9 = v10.Character
+        v10 = v9
+        if not v10 then goto L_57 end
+        local v14 = "HumanoidRootPart"
+        local v12 = v9:FindFirstChild(v14)
+        v10 = v12
+        ::L_57::
+        local v11 = v9
+        if not v11 then goto L_65 end
+        local v13 = "Humanoid"
+        v11 = v9:FindFirstChildOfClass(v13)
+        ::L_65::
+        v12 = v28
+        if not v12 then goto L_250 end
+        if not v10 then goto L_250 end
+        if not v11 then goto L_250 end
+        v12 = v154
+        v13 = v113
+        v12 = v12(v13)
+        if not v12 then goto L_250 end
+        v14 = v10.Velocity
+        v12 = v14.Magnitude
+        v14 = tick
+        v14 = v14()
+        local v15 = v114
+        v13 = v14 - v15
+        v14 = 500
+        if v14 < v12 then goto L_98 end
+        v14 = v11.Health
+        v15 = 2
+        if v14 < v15 then goto L_98 end
+        v14 = 3
+        if not (v14 < v13) then goto L_109 end
+        ::L_98::
+        v14 = v116
+        v15 = v113
+        local v16 = tick
+        v16 = v16()
+        v14[v15] = v16
+        v14 = nil
+        v113 = v14
+        goto L_252
+        ::L_109::
+        v8 = true
+        v15 = v118
+        v14 = v15 + False
+        v118 = v14
+        v15 = v119
+        v14 = v15 + False
+        v119 = v14
+        v14 = v11.WalkSpeed
+        v15 = v11.MoveDirection
+        v16 = CFrame.new
+        v16 = v16()
+        local v17 = 50
+        if not (v17 <= v12) then goto L_190 end
+        local v18 = v118
+        v17 = v18 % b"\xa0'\xd6\x06\x85\xebV\xc4o"
+        if v17 ~= 0 then goto L_152 end
+        v18 = CFrame.new
+        local v19 = 0
+        local v20 = 1.5
+        local v21 = v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 1.5707963267948966
+        v21 = 0
+        local v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        ::L_152::
+        if v17 ~= 1 then goto L_172 end
+        v18 = CFrame.new
+        v19 = 0
+        v20 = -1.5
+        v21 = -v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 0
+        v21 = 0
+        v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        v18 = CFrame.new
+        v19 = 0
+        v20 = 1.5
+        v21 = v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 1.5707963267948966
+        v21 = 0
+        v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        ::L_190::
+        v19 = v118
+        v18 = v19 % b"\xa0'\xd6\x06\x85\xebV\xc4o"
+        if v18 ~= 0 then goto L_196 end
+        v17 = 1.5
+        goto L_197
+        ::L_196::
+        v17 = -1.5
+        v18 = CFrame.new
+        v19 = 0
+        v20 = v17
+        v21 = 0
+        v18 = v18(v19, v20, v21)
+        v20 = v15 * v12
+        v19 = v20 / 0
+        v16 = v18 + v19
+        v18 = CFrame.Angles
+        v20 = v119
+        v19 = math.rad
+        v19 = v19(v20)
+        v20 = 0
+        v21 = 0
+        v18 = v18(v19, v20, v21)
+        v16 = v16 * v18
+        v17 = CFrame.new
+        v18 = v10.Position
+        v17 = v17(v18)
+        v7 = v17 * v16
+        v17 = Vector3.new
+        v18 = 90000000
+        v19 = 900000000
+        v20 = 90000000
+        v17 = v17(v18, v19, v20)
+        v1.Velocity = v17
+        v17 = pcall
+        v18 = function()
+            local v0 = v1
+            local v1 = Vector3.new
+            local v2 = 900000000
+            local v3 = 900000000
+            local v4 = 900000000
+            v1 = v1(v2, v3, v4)
+            v0.RotVelocity = v1
+            return
+        end
+        v17(v18)
+        goto L_252
+        ::L_250::
+        v12 = nil
+        v113 = v12
+        ::L_252::
+        if not v8 then goto L_368 end
+        v9 = v117
+        if v9 then goto L_305 end
+        v9 = Instance.new
+        v10 = "Part"
+        v9 = v9(v10)
+        v117 = v9
+        v9 = v117
+        v10 = "LaserStableCameraProxy"
+        v9.Name = v10
+        v9 = v117
+        v10 = Vector3.new
+        v11 = 0.1
+        v12 = 0.1
+        v13 = 0.1
+        v10 = v10(v11, v12, v13)
+        v9.Size = v10
+        v9 = v117
+        v10 = 1
+        v9.Transparency = v10
+        v9 = v117
+        v10 = true
+        v9.Anchored = v10
+        v9 = v117
+        v10 = false
+        v9.CanCollide = v10
+        v9 = v117
+        v10 = v9
+        v9.Parent = v10
+        v9 = v117
+        v3.CameraSubject = v9
+        v10 = CFrame.new
+        v11 = 0
+        v12 = 1.5
+        v13 = 0
+        v10 = v10(v11, v12, v13)
+        v9 = v4 * v10
+        v10 = nil
+        v11 = v24
+        if not v11 then goto L_329 end
+        v11 = CFrame.new
+        v13 = v26
+        v14 = v104
+        v12 = v13 * v14
+        v13 = 0.5
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v10 = v9 * v11
+        goto L_338
+        v11 = CFrame.new
+        v12 = 0
+        v13 = 0.5
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v10 = v9 * v11
+        ::L_338::
+        v11 = v117
+        v11.CFrame = v10
+        v1.CFrame = v7
+        v12 = v1
+        v11 = v12.RenderStepped
+        v11:Wait()
+        v1.CFrame = v4
+        v1.Velocity = v5
+        v11 = pcall
+        v12 = function()
+            local v0 = v1
+            local v1 = v6
+            v0.RotVelocity = v1
+            return
+        end
+        v11(v12)
+        return
+        ::L_368::
+        v9 = v117
+        if not v9 then goto L_377 end
+        v9 = v117
+        v9:Destroy()
+        v9 = nil
+        v117 = v9
+        ::L_377::
+        v10 = v6
+        v9 = v10.Character
+        v10 = v9
+        if not v10 then goto L_389 end
+        v12 = "Humanoid"
+        v10 = v9:FindFirstChildOfClass(v12)
+        ::L_389::
+        v12 = v94
+        v11 = v12.camPart
+        if not v11 then goto L_411 end
+        v11 = v3.CameraSubject
+        v13 = v94
+        v12 = v13.camPart
+        if v11 == v12 then goto L_411 end
+        v12 = v94
+        v11 = v12.camPart
+        v3.CameraSubject = v11
+        return
+        ::L_411::
+        v12 = v94
+        v11 = v12.camPart
+        if v11 then goto L_425 end
+        if not v10 then goto L_425 end
+        v11 = v3.CameraSubject
+        if v11 == v10 then goto L_425 end
+        v3.CameraSubject = v10
+        ::L_425::
+        return
+    end
+    v0 = v0:Connect(v2)
+    v155 = v0
+    return
+end
+local v157 = function()
+    local v0 = v155
+    if not v0 then goto L_10 end
+    v0 = v155
+    v0:Disconnect()
+    v0 = nil
+    v155 = v0
+    ::L_10::
+    v0 = v117
+    if not v0 then goto L_19 end
+    v0 = v117
+    v0:Destroy()
+    v0 = nil
+    v117 = v0
+    ::L_19::
+    v0 = nil
+    v113 = v0
+    return
+end
+local v158 = function()
+    local v0 = v110
+    if not v0 then goto L_11 end
+    v0 = task.cancel
+    local v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_11::
+    return
+end
+local v159 = function()
+    local v0 = v110
+    if not v0 then goto L_11 end
+    v0 = task.cancel
+    local v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_11::
+    v0 = v109
+    if v0 then goto L_14 end
+    return
+    v0 = task.spawn
+    v1 = function()
+        local v0 = v109
+        local v1 = 0
+        v0.TimePosition = v1
+        v0 = v109
+        v1 = false
+        v0.Looped = v1
+        v0 = v109
+        v0:Play()
+        v0 = tick
+        v0 = v0()
+        v1 = task.wait
+        v1()
+        local v2 = v109
+        v1 = v2.IsPlaying
+        if not v1 then goto L_48 end
+        v2 = v109
+        v1 = v2.TimePosition
+        v2 = 1.5
+        if v2 <= v1 then goto L_48 end
+        v2 = tick
+        v2 = v2()
+        v1 = v2 - v0
+        v2 = 5
+        if v2 < v1 then goto L_48 end
+        goto L_21
+        ::L_48::
+        v1 = v103
+        if not v1 then goto L_108 end
+        v1 = v111
+        if not v1 then goto L_108 end
+        v1 = v109
+        v2 = 1.1
+        v1.TimePosition = v2
+        v1 = v109
+        v2 = false
+        v1.Looped = v2
+        v2 = v109
+        v1 = v2.IsPlaying
+        if v1 then goto L_72 end
+        v1 = v109
+        v1:Play()
+        v1 = tick
+        v1 = v1()
+        v2 = task.wait
+        v2()
+        v2 = v111
+        if not v2 then goto L_103 end
+        v2 = v103
+        if not v2 then goto L_103 end
+        local v3 = v109
+        v2 = v3.TimePosition
+        v3 = 1.5
+        if v3 <= v2 then goto L_103 end
+        v3 = tick
+        v3 = v3()
+        v2 = v3 - v1
+        v3 = 2
+        if v3 < v2 then goto L_103 end
+        goto L_77
+        ::L_103::
+        v2 = v103
+        if not v2 then goto L_108 end
+        v2 = v111
+        if not v2 then goto L_108 end
+        goto L_48
+        ::L_108::
+        return
+    end
+    v0 = v0(v1)
+    v110 = v0
+    return
+end
+local v160 = function()
+    local v0 = v110
+    if not v0 then goto L_11 end
+    v0 = task.cancel
+    local v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_11::
+    v0 = v109
+    if v0 then goto L_14 end
+    return
+    ::L_14::
+    v0 = v109
+    v1 = false
+    v0.Looped = v1
+    v0 = v109
+    v1 = 1.65
+    v0.TimePosition = v1
+    v0 = v109
+    v0:Play()
+    return
+end
+local v161 = function()
+    local v0 = v111
+    if not v0 then goto L_4 end
+    return
+    ::L_4::
+    v0 = true
+    v111 = v0
+    v0 = false
+    v103 = v0
+    v0 = 0
+    v104 = v0
+    v0 = tick
+    v0 = v0()
+    v105 = v0
+    v0 = {}
+    v106 = v0
+    v0 = nil
+    v113 = v0
+    v0 = 0
+    v114 = v0
+    v0 = 0
+    v115 = v0
+    v0 = {}
+    v116 = v0
+    v0 = 0
+    v118 = v0
+    v0 = 0
+    v119 = v0
+    v0 = v107
+    if not v0 then goto L_52 end
+    local v1 = v107
+    v0 = v1.origin
+    v0:Destroy()
+    v1 = v107
+    v0 = v1.endpoint
+    v0:Destroy()
+    v0 = nil
+    v107 = v0
+    ::L_52::
+    v0 = v108
+    if not v0 then goto L_72 end
+    v1 = v108
+    v0 = v1.origin
+    v0:Destroy()
+    v1 = v108
+    v0 = v1.endpoint
+    v0:Destroy()
+    v0 = nil
+    v108 = v0
+    ::L_72::
+    v1 = v6
+    v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_84 end
+    local v3 = "Head"
+    v1 = v0:FindFirstChild(v3)
+    ::L_84::
+    local v2 = v109
+    if v2 then goto L_110 end
+    v2 = Instance.new
+    v3 = "Sound"
+    v2 = v2(v3)
+    v109 = v2
+    v2 = v109
+    v3 = "rbxassetid://80876450442880"
+    v2.SoundId = v3
+    v2 = v109
+    v3 = false
+    v2.Looped = v3
+    v2 = v109
+    v3 = 0.6
+    v2.Volume = v3
+    ::L_110::
+    if not v1 then goto L_115 end
+    v2 = v109
+    v2.Parent = v1
+    ::L_115::
+    v2 = v155
+    if not v2 then goto L_122 end
+    v2 = v155
+    v2:Disconnect()
+    ::L_122::
+    v3 = v1
+    v2 = v3.Heartbeat
+    local v4 = function()
+        local v1 = v6
+        local v0 = v1.Character
+        v1 = v0
+        if not v1 then goto L_14 end
+        local v6 = "HumanoidRootPart"
+        local v4 = v0:FindFirstChild(v6)
+        v1 = v4
+        ::L_14::
+        local v2 = v0
+        if not v2 then goto L_23 end
+        v6 = "Humanoid"
+        v4 = v0:FindFirstChildOfClass(v6)
+        v2 = v4
+        ::L_23::
+        v4 = v9
+        local v3 = v4.CurrentCamera
+        if not v1 then goto L_30 end
+        if not v2 then goto L_30 end
+        if v3 then goto L_31 end
+        ::L_30::
+        return
+        v4 = v1.CFrame
+        local v5 = v1.Velocity
+        v6 = v1.RotVelocity
+        local v7 = v4
+        local v8 = false
+        local v9 = v113
+        if not v9 then goto L_252 end
+        local v10 = v113
+        v9 = v10.Character
+        v10 = v9
+        if not v10 then goto L_57 end
+        local v14 = "HumanoidRootPart"
+        local v12 = v9:FindFirstChild(v14)
+        v10 = v12
+        ::L_57::
+        local v11 = v9
+        if not v11 then goto L_65 end
+        local v13 = "Humanoid"
+        v11 = v9:FindFirstChildOfClass(v13)
+        ::L_65::
+        v12 = v28
+        if not v12 then goto L_250 end
+        if not v10 then goto L_250 end
+        if not v11 then goto L_250 end
+        v12 = v154
+        v13 = v113
+        v12 = v12(v13)
+        if not v12 then goto L_250 end
+        v14 = v10.Velocity
+        v12 = v14.Magnitude
+        v14 = tick
+        v14 = v14()
+        local v15 = v114
+        v13 = v14 - v15
+        v14 = 500
+        if v14 < v12 then goto L_98 end
+        v14 = v11.Health
+        v15 = 2
+        if v14 < v15 then goto L_98 end
+        v14 = 3
+        if not (v14 < v13) then goto L_109 end
+        ::L_98::
+        v14 = v116
+        v15 = v113
+        local v16 = tick
+        v16 = v16()
+        v14[v15] = v16
+        v14 = nil
+        v113 = v14
+        goto L_252
+        ::L_109::
+        v8 = true
+        v15 = v118
+        v14 = v15 + False
+        v118 = v14
+        v15 = v119
+        v14 = v15 + False
+        v119 = v14
+        v14 = v11.WalkSpeed
+        v15 = v11.MoveDirection
+        v16 = CFrame.new
+        v16 = v16()
+        local v17 = 50
+        if not (v17 <= v12) then goto L_190 end
+        local v18 = v118
+        v17 = v18 % b"\xa0'\xd6\x06\x85\xebV\xc4\xc0"
+        if v17 ~= 0 then goto L_152 end
+        v18 = CFrame.new
+        local v19 = 0
+        local v20 = 1.5
+        local v21 = v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 1.5707963267948966
+        v21 = 0
+        local v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        ::L_152::
+        if v17 ~= 1 then goto L_172 end
+        v18 = CFrame.new
+        v19 = 0
+        v20 = -1.5
+        v21 = -v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 0
+        v21 = 0
+        v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        v18 = CFrame.new
+        v19 = 0
+        v20 = 1.5
+        v21 = v14
+        v18 = v18(v19, v20, v21)
+        v19 = CFrame.Angles
+        v20 = 1.5707963267948966
+        v21 = 0
+        v22 = 0
+        v19 = v19(v20, v21, v22)
+        v16 = v18 * v19
+        goto L_222
+        ::L_190::
+        v19 = v118
+        v18 = v19 % b"\xa0'\xd6\x06\x85\xebV\xc4\xc0"
+        if v18 ~= 0 then goto L_196 end
+        v17 = 1.5
+        goto L_197
+        ::L_196::
+        v17 = -1.5
+        v18 = CFrame.new
+        v19 = 0
+        v20 = v17
+        v21 = 0
+        v18 = v18(v19, v20, v21)
+        v20 = v15 * v12
+        v19 = v20 / 0
+        v16 = v18 + v19
+        v18 = CFrame.Angles
+        v20 = v119
+        v19 = math.rad
+        v19 = v19(v20)
+        v20 = 0
+        v21 = 0
+        v18 = v18(v19, v20, v21)
+        v16 = v16 * v18
+        v17 = CFrame.new
+        v18 = v10.Position
+        v17 = v17(v18)
+        v7 = v17 * v16
+        v17 = Vector3.new
+        v18 = 90000000
+        v19 = 900000000
+        v20 = 90000000
+        v17 = v17(v18, v19, v20)
+        v1.Velocity = v17
+        v17 = pcall
+        v18 = function()
+            local v0 = v1
+            local v1 = Vector3.new
+            local v2 = 900000000
+            local v3 = 900000000
+            local v4 = 900000000
+            v1 = v1(v2, v3, v4)
+            v0.RotVelocity = v1
+            return
+        end
+        v17(v18)
+        goto L_252
+        ::L_250::
+        v12 = nil
+        v113 = v12
+        ::L_252::
+        if not v8 then goto L_368 end
+        v9 = v117
+        if v9 then goto L_305 end
+        v9 = Instance.new
+        v10 = "Part"
+        v9 = v9(v10)
+        v117 = v9
+        v9 = v117
+        v10 = "LaserStableCameraProxy"
+        v9.Name = v10
+        v9 = v117
+        v10 = Vector3.new
+        v11 = 0.1
+        v12 = 0.1
+        v13 = 0.1
+        v10 = v10(v11, v12, v13)
+        v9.Size = v10
+        v9 = v117
+        v10 = 1
+        v9.Transparency = v10
+        v9 = v117
+        v10 = true
+        v9.Anchored = v10
+        v9 = v117
+        v10 = false
+        v9.CanCollide = v10
+        v9 = v117
+        v10 = v9
+        v9.Parent = v10
+        v9 = v117
+        v3.CameraSubject = v9
+        v10 = CFrame.new
+        v11 = 0
+        v12 = 1.5
+        v13 = 0
+        v10 = v10(v11, v12, v13)
+        v9 = v4 * v10
+        v10 = nil
+        v11 = v24
+        if not v11 then goto L_329 end
+        v11 = CFrame.new
+        v13 = v26
+        v14 = v104
+        v12 = v13 * v14
+        v13 = 0.5
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v10 = v9 * v11
+        goto L_338
+        v11 = CFrame.new
+        v12 = 0
+        v13 = 0.5
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v10 = v9 * v11
+        ::L_338::
+        v11 = v117
+        v11.CFrame = v10
+        v1.CFrame = v7
+        v12 = v1
+        v11 = v12.RenderStepped
+        v11:Wait()
+        v1.CFrame = v4
+        v1.Velocity = v5
+        v11 = pcall
+        v12 = function()
+            local v0 = v1
+            local v1 = v6
+            v0.RotVelocity = v1
+            return
+        end
+        v11(v12)
+        return
+        ::L_368::
+        v9 = v117
+        if not v9 then goto L_377 end
+        v9 = v117
+        v9:Destroy()
+        v9 = nil
+        v117 = v9
+        ::L_377::
+        v10 = v6
+        v9 = v10.Character
+        v10 = v9
+        if not v10 then goto L_389 end
+        v12 = "Humanoid"
+        v10 = v9:FindFirstChildOfClass(v12)
+        ::L_389::
+        v12 = v94
+        v11 = v12.camPart
+        if not v11 then goto L_411 end
+        v11 = v3.CameraSubject
+        v13 = v94
+        v12 = v13.camPart
+        if v11 == v12 then goto L_411 end
+        v12 = v94
+        v11 = v12.camPart
+        v3.CameraSubject = v11
+        return
+        ::L_411::
+        v12 = v94
+        v11 = v12.camPart
+        if v11 then goto L_425 end
+        if not v10 then goto L_425 end
+        v11 = v3.CameraSubject
+        if v11 == v10 then goto L_425 end
+        v3.CameraSubject = v10
+        ::L_425::
+        return
+    end
+    v2 = v2:Connect(v4)
+    v155 = v2
+    v3 = v1
+    v2 = v3.RenderStepped
+    v4 = function()
+        local v1 = v6
+        local v0 = v1.Character
+        v1 = v0
+        if not v1 then goto L_13 end
+        local v3 = "Head"
+        v1 = v0:FindFirstChild(v3)
+        ::L_13::
+        if v1 then goto L_15 end
+        return
+        local v2 = tick
+        v2 = v2()
+        local v5 = v105
+        local v4 = v2 - v5
+        v5 = 0.05
+        v3 = math.min
+        v3 = v3(v4, v5)
+        v105 = v2
+        v4 = v1.CFrame
+        v5 = v4.LookVector
+        local v9 = CFrame.new
+        local v10 = -0.23
+        local v11 = v25
+        local v12 = -0.55
+        v9 = v9(v10, v11, v12)
+        local v8 = v4 * v9
+        local v6 = v8.Position
+        v9 = CFrame.new
+        v10 = 0.23
+        v11 = v25
+        v12 = -0.55
+        v9 = v9(v10, v11, v12)
+        v8 = v4 * v9
+        local v7 = v8.Position
+        v8 = v103
+        if not v8 then goto L_72 end
+        v9 = 1
+        v11 = v104
+        v12 = v3 / 0
+        v10 = v11 + v12
+        v8 = math.min
+        v8 = v8(v9, v10)
+        v104 = v8
+        goto L_82
+        ::L_72::
+        v9 = 0
+        v11 = v104
+        v12 = v3 / 0
+        v10 = v11 - v12
+        v8 = math.max
+        v8 = v8(v9, v10)
+        v104 = v8
+        ::L_82::
+        v9 = v94
+        v8 = v9.camWeld
+        if not v8 then goto L_122 end
+        v8 = v24
+        if not v8 then goto L_107 end
+        v9 = v94
+        v8 = v9.camWeld
+        v9 = CFrame.new
+        v11 = v26
+        v12 = v104
+        v10 = v11 * v12
+        v11 = 0.5
+        v12 = 0
+        v9 = v9(v10, v11, v12)
+        v8.C0 = v9
+        goto L_122
+        ::L_107::
+        v9 = v94
+        v8 = v9.camWeld
+        v9 = CFrame.new
+        v10 = 0
+        v11 = 0.5
+        v12 = 0
+        v9 = v9(v10, v11, v12)
+        v8.C0 = v9
+        ::L_122::
+        v8 = v104
+        v9 = 0
+        if not (v9 < v8) then goto L_284 end
+        v8 = v107
+        if not v8 then goto L_130 end
+        v8 = v108
+        if v8 then goto L_136 end
+        ::L_130::
+        v8 = v149
+        v8 = v8()
+        v107 = v8
+        v8 = v149
+        v8 = v8()
+        v108 = v8
+        ::L_136::
+        v9 = v104
+        v8 = v9 ^ 0
+        v9 = v8 * b"\xa0'\xd6\x06\x85\xebV\xc4c"
+        v10 = v152
+        v10 = v10()
+        local v13 = v9
+        local v15 = v6
+        local v16 = v5 * v9
+        local v17 = v10
+        v13 = v13:Raycast(v15, v16, v17)
+        v11 = v13
+        v12 = v9
+        local v14 = v7
+        v15 = v5 * v9
+        v16 = v10
+        v12 = v12:Raycast(v14, v15, v16)
+        if not v11 then goto L_163 end
+        v13 = v11.Position
+        if v13 then goto L_165 end
+        ::L_163::
+        v15 = v5 * v9
+        v13 = v6 + v15
+        ::L_165::
+        if not v12 then goto L_170 end
+        v14 = v12.Position
+        if v14 then goto L_172 end
+        ::L_170::
+        v15 = v5 * v9
+        v14 = v7 + v15
+        ::L_172::
+        v16 = v107
+        v15 = v16.origin
+        v15.Position = v6
+        v16 = v107
+        v15 = v16.endpoint
+        v15.Position = v13
+        v16 = v108
+        v15 = v16.origin
+        v15.Position = v7
+        v16 = v108
+        v15 = v16.endpoint
+        v15.Position = v14
+        v15 = nil
+        v16 = v103
+        if not v16 then goto L_247 end
+        v16 = ipairs
+        v17 = {}
+        local v19 = v11
+        local v20 = v12
+        v17[1] = v19
+        v17[2] = v20
+        local v18
+        v16, v17, v18 = v16(v17)
+        goto L_245 -- FORGPREP(v16)
+        ::L_215::
+        if not v20 then goto L_245 end
+        local v21 = v20.Instance
+        if not v21 then goto L_245 end
+        v21 = v20.Instance
+        local v23 = "Model"
+        v21 = v21:FindFirstAncestorOfClass(v23)
+        if not v21 then goto L_245 end
+        local v22 = v0
+        local v24 = v21
+        v22 = v22:GetPlayerFromCharacter(v24)
+        if not v22 then goto L_242 end
+        v23 = v154
+        v24 = v22
+        v23 = v23(v24)
+        if not v23 then goto L_242 end
+        v15 = v22
+        ::L_242::
+        v23 = v153
+        v24 = v21
+        v23(v24)
+        ::L_245::
+        v19, v20 = v16(v17, v18)
+        if v19 ~= nil then v18 = v19; goto L_215 end
+        ::L_247::
+        if not v15 then goto L_265 end
+        v16 = v113
+        if v16 == v15 then goto L_258 end
+        v113 = v15
+        v16 = tick
+        v16 = v16()
+        v114 = v16
+        v16 = tick
+        v16 = v16()
+        v115 = v16
+        return
+        ::L_265::
+        v16 = v113
+        if not v16 then goto L_281 end
+        v17 = tick
+        v17 = v17()
+        v18 = v115
+        v16 = v17 - v18
+        v17 = 0.7
+        if not (v16 < v17) then goto L_278 end
+        return
+        ::L_278::
+        v16 = nil
+        v113 = v16
+        return
+        ::L_281::
+        v16 = nil
+        v113 = v16
+        return
+        ::L_284::
+        v8 = v107
+        if not v8 then goto L_304 end
+        v9 = v107
+        v8 = v9.origin
+        v8:Destroy()
+        v9 = v107
+        v8 = v9.endpoint
+        v8:Destroy()
+        v8 = nil
+        v107 = v8
+        ::L_304::
+        v8 = v108
+        if not v8 then goto L_324 end
+        v9 = v108
+        v8 = v9.origin
+        v8:Destroy()
+        v9 = v108
+        v8 = v9.endpoint
+        v8:Destroy()
+        v8 = nil
+        v108 = v8
+        ::L_324::
+        v8 = nil
+        v113 = v8
+        return
+    end
+    v2 = v2:Connect(v4)
+    v112 = v2
+    return
+end
+local v162 = function(p0)
+    local v1 = v111
+    if v1 then goto L_4 end
+    return
+    ::L_4::
+    v1 = v103
+    local v2 = false
+    v111 = v2
+    v2 = false
+    v103 = v2
+    v2 = 0
+    v104 = v2
+    v2 = {}
+    v106 = v2
+    v2 = v107
+    if not v2 then goto L_34 end
+    local v3 = v107
+    v2 = v3.origin
+    v2:Destroy()
+    v3 = v107
+    v2 = v3.endpoint
+    v2:Destroy()
+    v2 = nil
+    v107 = v2
+    ::L_34::
+    v2 = v108
+    if not v2 then goto L_54 end
+    v3 = v108
+    v2 = v3.origin
+    v2:Destroy()
+    v3 = v108
+    v2 = v3.endpoint
+    v2:Destroy()
+    v2 = nil
+    v108 = v2
+    ::L_54::
+    if not v1 then goto L_85 end
+    if not p0 then goto L_85 end
+    v2 = v110
+    if not v2 then goto L_66 end
+    v2 = task.cancel
+    v3 = v110
+    v2(v3)
+    v2 = nil
+    v110 = v2
+    ::L_66::
+    v2 = v109
+    if v2 then goto L_69 end
+    goto L_102
+    ::L_69::
+    v2 = v109
+    v3 = false
+    v2.Looped = v3
+    v2 = v109
+    v3 = 1.65
+    v2.TimePosition = v3
+    v2 = v109
+    v2:Play()
+    goto L_102
+    ::L_85::
+    v2 = v110
+    if not v2 then goto L_95 end
+    v2 = task.cancel
+    v3 = v110
+    v2(v3)
+    v2 = nil
+    v110 = v2
+    ::L_95::
+    v2 = v109
+    if not v2 then goto L_102 end
+    v2 = v109
+    v2:Stop()
+    ::L_102::
+    v3 = v94
+    v2 = v3.camWeld
+    if not v2 then goto L_122 end
+    v3 = v94
+    v2 = v3.camWeld
+    v3 = CFrame.new
+    local v4 = 0
+    local v5 = 0.5
+    local v6 = 0
+    v3 = v3(v4, v5, v6)
+    v2.C0 = v3
+    ::L_122::
+    v2 = v112
+    if not v2 then goto L_131 end
+    v2 = v112
+    v2:Disconnect()
+    v2 = nil
+    v112 = v2
+    ::L_131::
+    v2 = v155
+    if not v2 then goto L_140 end
+    v2 = v155
+    v2:Disconnect()
+    v2 = nil
+    v155 = v2
+    ::L_140::
+    v2 = v117
+    if not v2 then goto L_149 end
+    v2 = v117
+    v2:Destroy()
+    v2 = nil
+    v117 = v2
+    ::L_149::
+    v2 = nil
+    v113 = v2
+    return
+end
+local v163 = v125
+v163()
+local v166 = v136
+local v167 = "RandVoiceBtn"
+local v168 = UDim2.new
+local v169 = 0
+local v170 = 305
+local v171 = 0
+local v172 = 70
+v168 = v168(v169, v170, v171, v172)
+v169 = "126139598282367"
+v170 = "Random Voicelines"
+v166 = v166(v167, v168, v169, v170)
+v163 = v166
+local v164 = {}
+local v165 = {}
+v166 = "you people should be thanking Christ that I am who and what I am, because you need ME!"
+v167 = "I am your lord, your saviour. I am your God."
+v168 = "I don't make mistakes, i'm not just like the rest of you.. I'm stronger, I'm smarter... I'm better. I AM BETTER!!"
+v169 = "I'm the homelander and I can do whatever the #### I want"
+v170 = "the only man in the sky, is me"
+v171 = "I AM GOD!"
+v165[1] = v166
+v165[2] = v167
+v165[3] = v168
+v165[4] = v169
+v165[5] = v170
+v165[6] = v171
+v166 = v29
+v167 = v163
+v168 = function()
+    local v0 = {}
+    local v1 = ipairs
+    local v2 = v165
+    local v3
+    v1, v2, v3 = v1(v2)
+    goto L_31 -- FORGPREP(v1)
+    ::L_10::
+    local v6 = false
+    local v7 = ipairs
+    local v8 = v164
+    local v9
+    v7, v8, v9 = v7(v8)
+    goto L_21 -- FORGPREP(v7)
+    ::L_18::
+    if v5 ~= v11 then goto L_21 end
+    v6 = true
+    ::L_21::
+    v10, v11 = v7(v8, v9)
+    if v10 ~= nil then v9 = v10; goto L_18 end
+    if v6 then goto L_31 end
+    v8 = v0
+    v9 = v5
+    v7 = table.insert
+    v7(v8, v9)
+    ::L_31::
+    v4, v5 = v1(v2, v3)
+    if v4 ~= nil then v3 = v4; goto L_10 end
+    v1 = #v0
+    if v1 ~= 0 then goto L_37 end
+    v0 = v165
+    ::L_37::
+    v1 = #v0
+    v2 = 0
+    if not (v2 < v1) then goto L_71 end
+    v2 = math.random
+    v3 = 1
+    v4 = #v0
+    v2 = v2(v3, v4)
+    v1 = v0[v2]
+    v2 = v124
+    v3 = v1
+    v2(v3)
+    v3 = v164
+    v4 = v1
+    v2 = table.insert
+    v2(v3, v4)
+    v3 = v164
+    v2 = #v3
+    v3 = 2
+    if not (v3 < v2) then goto L_71 end
+    v2 = table.remove
+    v3 = v164
+    v4 = 1
+    v2(v3, v4)
+    ::L_71::
+    return
+end
+v169 = true
+v166(v167, v168, v169)
+v169 = v136
+v170 = "MemeVoiceBtn"
+v171 = UDim2.new
+v172 = 0
+local v173 = 255
+local v174 = 0
+local v175 = 70
+v171 = v171(v172, v173, v174, v175)
+v172 = "78691293764532"
+v173 = ""
+v169 = v169(v170, v171, v172, v173)
+v166 = v169
+v167 = {}
+v169 = "have you seen the memes about me?"
+v170 = "Ashley don't look at him look at me! ASHLEY! look. at. me."
+v171 = "hahahaha.... HAHAHAHAHAHA"
+v172 = "yummers"
+v173 = "hahahaha, alriiight"
+v174 = "it was perfect. perfect, down to the last minute detail."
+v167[1] = v169
+v167[2] = v170
+v167[3] = v171
+v167[4] = v172
+v167[5] = v173
+v167[6] = v174
+v168 = {}
+v169 = v29
+v170 = v166
+v171 = function()
+    local v0 = {}
+    local v1 = ipairs
+    local v2 = v167
+    local v3
+    v1, v2, v3 = v1(v2)
+    goto L_31 -- FORGPREP(v1)
+    ::L_10::
+    local v6 = false
+    local v7 = ipairs
+    local v8 = v168
+    local v9
+    v7, v8, v9 = v7(v8)
+    goto L_21 -- FORGPREP(v7)
+    ::L_18::
+    if v5 ~= v11 then goto L_21 end
+    v6 = true
+    ::L_21::
+    v10, v11 = v7(v8, v9)
+    if v10 ~= nil then v9 = v10; goto L_18 end
+    if v6 then goto L_31 end
+    v8 = v0
+    v9 = v5
+    v7 = table.insert
+    v7(v8, v9)
+    ::L_31::
+    v4, v5 = v1(v2, v3)
+    if v4 ~= nil then v3 = v4; goto L_10 end
+    v1 = #v0
+    if v1 ~= 0 then goto L_37 end
+    v0 = v167
+    ::L_37::
+    v1 = #v0
+    v2 = 0
+    if not (v2 < v1) then goto L_71 end
+    v2 = math.random
+    v3 = 1
+    v4 = #v0
+    v2 = v2(v3, v4)
+    v1 = v0[v2]
+    v2 = v124
+    v3 = v1
+    v2(v3)
+    v3 = v168
+    v4 = v1
+    v2 = table.insert
+    v2(v3, v4)
+    v3 = v168
+    v2 = #v3
+    v3 = 2
+    if not (v3 < v2) then goto L_71 end
+    v2 = table.remove
+    v3 = v168
+    v4 = 1
+    v2(v3, v4)
+    ::L_71::
+    return
+end
+v172 = true
+v169(v170, v171, v172)
+v171 = v136
+v172 = "SpeedBtn"
+v173 = UDim2.new
+v174 = 0
+v175 = 210
+local v176 = 0
+local v177 = 0
+v173 = v173(v174, v175, v176, v177)
+v174 = "129624286483532"
+v175 = "Normal"
+v176 = v135
+v171 = v171(v172, v173, v174, v175, v176)
+v169 = v171
+v170 = Instance.new
+v171 = "UIStroke"
+v170 = v170(v171)
+v171 = 1.5
+v170.Thickness = v171
+v171 = Color3.fromRGB
+v172 = 0
+v173 = 0
+v174 = 0
+v171 = v171(v172, v173, v174)
+v170.Color = v171
+v171 = v169.TextLabel
+v170.Parent = v171
+v171 = v29
+v172 = v169
+v173 = function()
+    local v2 = v87
+    local v1 = v2 + False
+    local v0 = v1 % 3
+    v87 = v0
+    v1 = v169
+    v0 = v1.TextLabel
+    local v3 = v88
+    local v4 = v87
+    v2 = v3[v4]
+    if v2 ~= 1 then goto L_17 end
+    v1 = "Normal"
+    goto L_27
+    ::L_17::
+    v3 = v88
+    v4 = v87
+    v2 = v3[v4]
+    if v2 ~= 0.5 then goto L_25 end
+    v1 = "Slow"
+    goto L_27
+    v1 = "Fast"
+    v0.Text = v1
+    return
+end
+v174 = true
+v171(v172, v173, v174)
+v171 = v136
+v172 = "LandBtn"
+v173 = UDim2.new
+v174 = 0
+v175 = 195
+v176 = 0
+v177 = 145
+v173 = v173(v174, v175, v176, v177)
+v174 = nil
+v175 = "Ground Land: ON"
+v171 = v171(v172, v173, v174, v175)
+v172 = v29
+v173 = v171
+v174 = function()
+    local v1 = v82
+    local v0 = not v1
+    v82 = v0
+    v1 = v171
+    v0 = v1.TextLabel
+    local v2 = "Ground Land: "
+    local v4 = v82
+    if not v4 then goto L_15 end
+    local v3 = "ON"
+    goto L_17
+    v3 = "OFF"
+    ::L_17::
+    v1 = v2 .. v3
+    v0.Text = v1
+    return
+end
+v175 = true
+v172(v173, v174, v175)
+v172 = v136
+v173 = "IdleAnimBtn"
+v174 = UDim2.new
+v175 = 0
+v176 = 260
+v177 = 0
+local v178 = 0
+v174 = v174(v175, v176, v177, v178)
+v175 = nil
+v176 = "fly idle:\nidle V1"
+v177 = v135
+v172 = v172(v173, v174, v175, v176, v177)
+v173 = v172.TextLabel
+v175 = "fly idle:\n"
+v177 = v98[v97]
+v176 = v177.name
+v174 = v175 .. v176
+v173.Text = v174
+v173 = v29
+v174 = v172
+v175 = function()
+    local v2 = v97
+    local v4 = v98
+    local v3 = #v4
+    local v1 = v2 % v3
+    local v0 = v1 + False
+    v97 = v0
+    v1 = v172
+    v0 = v1.TextLabel
+    v2 = "fly idle:\n"
+    local v5 = v98
+    local v6 = v97
+    v4 = v5[v6]
+    v3 = v4.name
+    v1 = v2 .. v3
+    v0.Text = v1
+    v2 = v98
+    v3 = v97
+    v1 = v2[v3]
+    v0 = v1.id
+    v99 = v0
+    v0 = v74
+    if not v0 then goto L_45 end
+    v0 = v91
+    if v0 == nil then goto L_45 end
+    v0 = v78
+    if v0 then goto L_45 end
+    v0 = v132
+    v1 = 0.8
+    v0(v1)
+    v0 = v133
+    v1 = v99
+    v2 = true
+    v3 = 0.8
+    v0(v1, v2, v3)
+    ::L_45::
+    return
+end
+v176 = true
+v173(v174, v175, v176)
+v173 = v136
+v174 = "FlingBtn"
+v175 = UDim2.new
+v176 = 0
+v177 = 140
+v178 = 0
+local v179 = 125
+v175 = v175(v176, v177, v178, v179)
+v176 = nil
+v177 = "Fling: OFF"
+v173 = v173(v174, v175, v176, v177)
+v174 = v29
+v175 = v173
+v176 = function()
+    local v1 = v83
+    local v0 = not v1
+    v83 = v0
+    v1 = v173
+    v0 = v1.TextLabel
+    local v2 = "Fling: "
+    local v4 = v83
+    if not v4 then goto L_15 end
+    local v3 = "ON"
+    goto L_17
+    v3 = "OFF"
+    ::L_17::
+    v1 = v2 .. v3
+    v0.Text = v1
+    return
+end
+v177 = true
+v174(v175, v176, v177)
+v174 = false
+v175 = {}
+v176 = v136
+v177 = "XRayBtn"
+v178 = UDim2.new
+v179 = 0
+local v180 = 155
+local v181 = 0
+local v182 = 70
+v178 = v178(v179, v180, v181, v182)
+v179 = nil
+v180 = "X-Ray: OFF"
+v176 = v176(v177, v178, v179, v180)
+v177 = v29
+v178 = v176
+v179 = function()
+    local v1 = v174
+    local v0 = not v1
+    v174 = v0
+    v1 = v176
+    v0 = v1.TextLabel
+    local v2 = "X-Ray: "
+    local v4 = v174
+    if not v4 then goto L_15 end
+    local v3 = "ON"
+    goto L_17
+    v3 = "OFF"
+    ::L_17::
+    v1 = v2 .. v3
+    v0.Text = v1
+    v0 = v174
+    if not v0 then goto L_79 end
+    v0 = {}
+    v175 = v0
+    v0 = ipairs
+    v1 = v9
+    v1 = v1:GetDescendants()
+    v0, v1, v2 = v0(v1 --[[..top]])
+    goto L_76 -- FORGPREP(v0)
+    local v7 = "BasePart"
+    local v5 = v4:IsA(v7)
+    if not v5 then goto L_76 end
+    v5 = false
+    local v8 = "Model"
+    local v6 = v4:FindFirstAncestorOfClass(v8)
+    if not v6 then goto L_60 end
+    local v9 = "Humanoid"
+    v7 = v6:FindFirstChildOfClass(v9)
+    if not v7 then goto L_60 end
+    v5 = true
+    ::L_60::
+    if v5 then goto L_76 end
+    v7 = v4.Transparency
+    v8 = 1
+    if not (v7 < v8) then goto L_76 end
+    v7 = v175
+    v8 = v4.Transparency
+    v7[v4] = v8
+    v7 = 0.6
+    v4.Transparency = v7
+    ::L_76::
+    v3, v4 = v0(v1, v2)
+    if v3 ~= nil then v2 = v3; goto L_37 end
+    return
+    v0 = pairs
+    v1 = v175
+    v0, v1, v2 = v0(v1)
+    goto L_94 -- FORGPREP_INEXT(v0)
+    ::L_86::
+    if not v3 then goto L_94 end
+    v5 = v3.Parent
+    if not v5 then goto L_94 end
+    v3.Transparency = v4
+    ::L_94::
+    v3, v4 = v0(v1, v2)
+    if v3 ~= nil then v2 = v3; goto L_86 end
+    v0 = {}
+    v175 = v0
+    return
+end
+v180 = true
+v177(v178, v179, v180)
+v177 = v136
+v178 = "TryingFlyBtn"
+v179 = UDim2.new
+v180 = 0.95
+v181 = -120
+v182 = 0.45
+local v183 = 50
+v179 = v179(v180, v181, v182, v183)
+v180 = "127754775766218"
+v181 = ""
+v182 = v19
+v177, v178 = v177(v178, v179, v180, v181, v182)
+v179 = false
+v177.Visible = v179
+v179 = false
+v180 = nil
+v181 = v29
+v182 = v177
+v183 = function()
+    local v0 = v74
+    if v0 then goto L_4 end
+    return
+    ::L_4::
+    local v1 = v179
+    v0 = not v1
+    v179 = v0
+    v0 = v178
+    local v2 = v179
+    if not v2 then goto L_19 end
+    v1 = Color3.fromRGB
+    v2 = 0
+    local v3 = 80
+    local v4 = 0
+    v1 = v1(v2, v3, v4)
+    if v1 then goto L_27 end
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    v0 = v179
+    if not v0 then goto L_86 end
+    v0 = v132
+    v1 = 0.2
+    v0(v1)
+    v1 = v6
+    v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_47 end
+    v3 = "Humanoid"
+    v1 = v0:FindFirstChildOfClass(v3)
+    ::L_47::
+    if not v1 then goto L_103 end
+    v2 = Instance.new
+    v3 = "Animation"
+    v2 = v2(v3)
+    v3 = "rbxassetid://89569027537835"
+    v2.AnimationId = v3
+    local v5 = v2
+    v3 = v1:LoadAnimation(v5)
+    v180 = v3
+    v3 = v180
+    v4 = Enum.AnimationPriority.Action4
+    v3.Priority = v4
+    v3 = v180
+    v4 = true
+    v3.Looped = v4
+    v3 = v180
+    v5 = 0.2
+    v3:Play(v5)
+    return
+    ::L_86::
+    v0 = v180
+    if not v0 then goto L_96 end
+    v0 = v180
+    v2 = 0.2
+    v0:Stop(v2)
+    v0 = nil
+    v180 = v0
+    ::L_96::
+    v0 = nil
+    v91 = v0
+    v0 = v120
+    if not v0 then goto L_103 end
+    v0 = v120
+    v1 = false
+    v0(v1)
+    ::L_103::
+    return
+end
+local v184 = true
+v181(v182, v183, v184)
+v181 = v136
+v182 = "CompoundBtn"
+v183 = UDim2.new
+v184 = 0.95
+local v185 = -70
+local v186 = 0.45
+local v187 = 50
+v183 = v183(v184, v185, v186, v187)
+v184 = "112901173121233"
+v185 = ""
+v186 = v19
+v181, v182 = v181(v182, v183, v184, v185, v186)
+v183 = false
+v181.Visible = v183
+v183 = false
+v184 = nil
+v185 = nil
+v186 = v29
+v187 = v181
+local v188 = function()
+    local v0 = v74
+    if v0 then goto L_4 end
+    return
+    ::L_4::
+    local v1 = v183
+    v0 = not v1
+    v183 = v0
+    v0 = v182
+    local v2 = v183
+    if not v2 then goto L_19 end
+    v1 = Color3.fromRGB
+    v2 = 0
+    local v3 = 80
+    local v4 = 0
+    v1 = v1(v2, v3, v4)
+    if v1 then goto L_27 end
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    v0 = v183
+    if not v0 then goto L_95 end
+    v0 = v132
+    v1 = 0.2
+    v0(v1)
+    v1 = v6
+    v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_47 end
+    v3 = "Humanoid"
+    v1 = v0:FindFirstChildOfClass(v3)
+    ::L_47::
+    if not v1 then goto L_122 end
+    v2 = Instance.new
+    v3 = "Animation"
+    v2 = v2(v3)
+    v3 = "rbxassetid://82731245433251"
+    v2.AnimationId = v3
+    local v5 = v2
+    v3 = v1:LoadAnimation(v5)
+    v184 = v3
+    v3 = v184
+    v4 = Enum.AnimationPriority.Action4
+    v3.Priority = v4
+    v3 = v184
+    v4 = false
+    v3.Looped = v4
+    v3 = v184
+    v5 = 0.2
+    v3:Play(v5)
+    v3 = task.spawn
+    v4 = function()
+        local v0 = v184
+        local v1 = 0
+        v0.TimePosition = v1
+        v0 = v184
+        local v2 = 1
+        v0:AdjustSpeed(v2)
+        v0 = tick
+        v0 = v0()
+        ::L_17::
+        v1 = v183
+        if not v1 then goto L_34 end
+        v2 = tick
+        v2 = v2()
+        v1 = v2 - v0
+        v2 = 3.5
+        if not (v1 < v2) then goto L_34 end
+        v1 = task.wait
+        v1()
+        goto L_17
+        ::L_34::
+        v1 = v183
+        if v1 then goto L_37 end
+        return
+        ::L_37::
+        v1 = v183
+        if not v1 then goto L_75 end
+        v1 = v184
+        v2 = 3.5
+        v1.TimePosition = v2
+        v1 = v184
+        local v3 = -0.2
+        v1:AdjustSpeed(v3)
+        v1 = tick
+        v1 = v1()
+        ::L_55::
+        v2 = v183
+        if not v2 then goto L_72 end
+        v3 = tick
+        v3 = v3()
+        v2 = v3 - v1
+        v3 = 2.5
+        if not (v2 < v3) then goto L_72 end
+        v2 = task.wait
+        v2()
+        goto L_55
+        ::L_72::
+        v2 = v183
+        if not v2 then goto L_75 end
+        goto L_37
+        ::L_75::
+        return
+    end
+    v3 = v3(v4)
+    v185 = v3
+    return
+    ::L_95::
+    v0 = v185
+    if not v0 then goto L_105 end
+    v0 = task.cancel
+    v1 = v185
+    v0(v1)
+    v0 = nil
+    v185 = v0
+    ::L_105::
+    v0 = v184
+    if not v0 then goto L_115 end
+    v0 = v184
+    v2 = 0.2
+    v0:Stop(v2)
+    v0 = nil
+    v184 = v0
+    ::L_115::
+    v0 = nil
+    v91 = v0
+    v0 = v120
+    if not v0 then goto L_122 end
+    v0 = v120
+    v1 = false
+    v0(v1)
+    ::L_122::
+    return
+end
+local v189 = true
+v186(v187, v188, v189)
+v186 = v136
+v187 = "LaserEyesBtn"
+v188 = UDim2.new
+v189 = 0
+local v190 = 205
+local v191 = 0
+local v192 = 70
+v188 = v188(v189, v190, v191, v192)
+v189 = "137555465918674"
+v190 = ""
+v186, v187 = v186(v187, v188, v189, v190)
+v188 = v29
+v189 = v186
+v190 = function()
+    local v0 = v111
+    if not v0 then goto L_84 end
+    local v1 = v103
+    v0 = not v1
+    v103 = v0
+    v0 = v103
+    if not v0 then goto L_32 end
+    v0 = v110
+    if not v0 then goto L_18 end
+    v0 = task.cancel
+    v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_18::
+    v0 = v109
+    if v0 then goto L_21 end
+    goto L_60
+    v0 = task.spawn
+    v1 = function()
+        local v0 = v109
+        local v1 = 0
+        v0.TimePosition = v1
+        v0 = v109
+        v1 = false
+        v0.Looped = v1
+        v0 = v109
+        v0:Play()
+        v0 = tick
+        v0 = v0()
+        v1 = task.wait
+        v1()
+        local v2 = v109
+        v1 = v2.IsPlaying
+        if not v1 then goto L_48 end
+        v2 = v109
+        v1 = v2.TimePosition
+        v2 = 1.5
+        if v2 <= v1 then goto L_48 end
+        v2 = tick
+        v2 = v2()
+        v1 = v2 - v0
+        v2 = 5
+        if v2 < v1 then goto L_48 end
+        goto L_21
+        ::L_48::
+        v1 = v103
+        if not v1 then goto L_108 end
+        v1 = v111
+        if not v1 then goto L_108 end
+        v1 = v109
+        v2 = 1.1
+        v1.TimePosition = v2
+        v1 = v109
+        v2 = false
+        v1.Looped = v2
+        v2 = v109
+        v1 = v2.IsPlaying
+        if v1 then goto L_72 end
+        v1 = v109
+        v1:Play()
+        v1 = tick
+        v1 = v1()
+        v2 = task.wait
+        v2()
+        v2 = v111
+        if not v2 then goto L_103 end
+        v2 = v103
+        if not v2 then goto L_103 end
+        local v3 = v109
+        v2 = v3.TimePosition
+        v3 = 1.5
+        if v3 <= v2 then goto L_103 end
+        v3 = tick
+        v3 = v3()
+        v2 = v3 - v1
+        v3 = 2
+        if v3 < v2 then goto L_103 end
+        goto L_77
+        ::L_103::
+        v2 = v103
+        if not v2 then goto L_108 end
+        v2 = v111
+        if not v2 then goto L_108 end
+        goto L_48
+        ::L_108::
+        return
+    end
+    v0 = v0(v1)
+    v110 = v0
+    goto L_60
+    ::L_32::
+    v0 = v110
+    if not v0 then goto L_42 end
+    v0 = task.cancel
+    v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_42::
+    v0 = v109
+    if v0 then goto L_45 end
+    goto L_60
+    ::L_45::
+    v0 = v109
+    v1 = false
+    v0.Looped = v1
+    v0 = v109
+    v1 = 1.65
+    v0.TimePosition = v1
+    v0 = v109
+    v0:Play()
+    ::L_60::
+    v0 = v187
+    local v2 = v103
+    if not v2 then goto L_72 end
+    v1 = Color3.fromRGB
+    v2 = 180
+    local v3 = 0
+    local v4 = 0
+    v1 = v1(v2, v3, v4)
+    if v1 then goto L_80 end
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    return
+    ::L_84::
+    v0 = v161
+    v0()
+    v0 = true
+    v103 = v0
+    v0 = v110
+    if not v0 then goto L_98 end
+    v0 = task.cancel
+    v1 = v110
+    v0(v1)
+    v0 = nil
+    v110 = v0
+    ::L_98::
+    v0 = v109
+    if v0 then goto L_101 end
+    goto L_111
+    v0 = task.spawn
+    v1 = function()
+        local v0 = v109
+        local v1 = 0
+        v0.TimePosition = v1
+        v0 = v109
+        v1 = false
+        v0.Looped = v1
+        v0 = v109
+        v0:Play()
+        v0 = tick
+        v0 = v0()
+        v1 = task.wait
+        v1()
+        local v2 = v109
+        v1 = v2.IsPlaying
+        if not v1 then goto L_48 end
+        v2 = v109
+        v1 = v2.TimePosition
+        v2 = 1.5
+        if v2 <= v1 then goto L_48 end
+        v2 = tick
+        v2 = v2()
+        v1 = v2 - v0
+        v2 = 5
+        if v2 < v1 then goto L_48 end
+        goto L_21
+        ::L_48::
+        v1 = v103
+        if not v1 then goto L_108 end
+        v1 = v111
+        if not v1 then goto L_108 end
+        v1 = v109
+        v2 = 1.1
+        v1.TimePosition = v2
+        v1 = v109
+        v2 = false
+        v1.Looped = v2
+        v2 = v109
+        v1 = v2.IsPlaying
+        if v1 then goto L_72 end
+        v1 = v109
+        v1:Play()
+        v1 = tick
+        v1 = v1()
+        v2 = task.wait
+        v2()
+        v2 = v111
+        if not v2 then goto L_103 end
+        v2 = v103
+        if not v2 then goto L_103 end
+        local v3 = v109
+        v2 = v3.TimePosition
+        v3 = 1.5
+        if v3 <= v2 then goto L_103 end
+        v3 = tick
+        v3 = v3()
+        v2 = v3 - v1
+        v3 = 2
+        if v3 < v2 then goto L_103 end
+        goto L_77
+        ::L_103::
+        v2 = v103
+        if not v2 then goto L_108 end
+        v2 = v111
+        if not v2 then goto L_108 end
+        goto L_48
+        ::L_108::
+        return
+    end
+    v0 = v0(v1)
+    v110 = v0
+    ::L_111::
+    v0 = v187
+    v1 = Color3.fromRGB
+    v2 = 180
+    v3 = 0
+    v4 = 0
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    return
+end
+v191 = true
+v188(v189, v190, v191)
+v188 = task.spawn
+v189 = function()
+    ::L_1::
+    local v0 = v78
+    if v0 then goto L_4 end
+    goto L_70
+    ::L_4::
+    v0 = v145
+    if not v0 then goto L_64 end
+    v0 = false
+    v145 = v0
+    v0 = v137
+    if not v0 then goto L_16 end
+    v0 = v137
+    local v2 = 0.3
+    v0:Stop(v2)
+    ::L_16::
+    v0 = v138
+    if not v0 then goto L_24 end
+    v0 = v138
+    v2 = 0.3
+    v0:Stop(v2)
+    ::L_24::
+    v0 = v139
+    if not v0 then goto L_32 end
+    v0 = v139
+    v2 = 0.3
+    v0:Stop(v2)
+    ::L_32::
+    v0 = v140
+    if not v0 then goto L_40 end
+    v0 = v140
+    v2 = 0.3
+    v0:Stop(v2)
+    ::L_40::
+    v0 = v141
+    if not v0 then goto L_48 end
+    v0 = v141
+    v2 = 0.3
+    v0:Stop(v2)
+    ::L_48::
+    v0 = v142
+    if not v0 then goto L_56 end
+    v0 = v142
+    v2 = 0.3
+    v0:Stop(v2)
+    ::L_56::
+    v0 = v143
+    if not v0 then goto L_64 end
+    v0 = v143
+    v2 = 0.3
+    v0:Stop(v2)
+    v0 = task.wait
+    v0()
+    goto L_75
+    v0 = task.wait
+    v0()
+    ::L_75::
+    goto L_1
+    return
+end
+v188(v189)
+v188 = 0
+v189 = v2.InputBegan
+v191 = function(p0, p1)
+    if p1 then goto L_5 end
+    local v2 = v78
+    if v2 then goto L_5 end
+    goto L_6
+    ::L_5::
+    return
+    v2 = p0.UserInputType
+    local v3 = Enum.UserInputType.MouseButton1
+    if v2 == v3 then goto L_24 end
+    v2 = p0.UserInputType
+    v3 = Enum.UserInputType.Touch
+    if v2 ~= v3 then goto L_30 end
+    v2 = tick
+    v2 = v2()
+    v188 = v2
+    ::L_30::
+    return
+end
+v189:Connect(v191)
+v189 = v2.InputEnded
+v191 = function(p0, p1)
+    if p1 then goto L_5 end
+    local v2 = v78
+    if v2 then goto L_5 end
+    goto L_6
+    ::L_5::
+    return
+    v2 = p0.UserInputType
+    local v3 = Enum.UserInputType.MouseButton1
+    if v2 == v3 then goto L_24 end
+    v2 = p0.UserInputType
+    v3 = Enum.UserInputType.Touch
+    if v2 ~= v3 then goto L_34 end
+    v3 = tick
+    v3 = v3()
+    local v4 = v188
+    v2 = v3 - v4
+    v3 = 0.2
+    if not (v2 <= v3) then goto L_34 end
+    ::L_34::
+    return
+end
+v189:Connect(v191)
+v189 = {}
+v190 = function()
+    local v0 = {}
+    v189 = v0
+    local v1 = v6
+    v0 = v1.Character
+    if not v0 then goto L_39 end
+    v0 = ipairs
+    local v2 = v6
+    v1 = v2.Character
+    v1 = v1:GetDescendants()
+    v0, v1, v2 = v0(v1 --[[..top]])
+    goto L_37 -- FORGPREP(v0)
+    local v7 = "BasePart"
+    local v5 = v4:IsA(v7)
+    if not v5 then goto L_37 end
+    local v6 = v189
+    v7 = v4
+    v5 = table.insert
+    v5(v6, v7)
+    ::L_37::
+    v3, v4 = v0(v1, v2)
+    if v3 ~= nil then v2 = v3; goto L_23 end
+    ::L_39::
+    return
+end
+rebuildNoclipCache = v190
+v123 = function(p0)
+    v70 = p0
+    local v1 = v71
+    if not v1 then goto L_11 end
+    v1 = v71
+    v1:Disconnect()
+    v1 = nil
+    v71 = v1
+    ::L_11::
+    if not p0 then goto L_28 end
+    v1 = rebuildNoclipCache
+    v1()
+    local v2 = v1
+    v1 = v2.RenderStepped
+    local v3 = function()
+        local v0 = ipairs
+        local v1 = v189
+        local v2
+        v0, v1, v2 = v0(v1)
+        goto L_12 -- FORGPREP(v0)
+        ::L_8::
+        local v5 = false
+        v4.CanCollide = v5
+        ::L_12::
+        v3, v4 = v0(v1, v2)
+        if v3 ~= nil then v2 = v3; goto L_8 end
+        return
+    end
+    v1 = v1:Connect(v3)
+    v71 = v1
+    return
+    ::L_28::
+    v2 = v6
+    v1 = v2.Character
+    if not v1 then goto L_51 end
+    v2 = v6
+    v1 = v2.Character
+    v3 = "HumanoidRootPart"
+    v1 = v1:FindFirstChild(v3)
+    if not v1 then goto L_51 end
+    v2 = pcall
+    v3 = function()
+        local v0 = v1
+        local v1 = true
+        v0.CanCollide = v1
+        return
+    end
+    v2(v3)
+    ::L_51::
+    return
+end
+v120 = function(p0)
+    local v1 = v78
+    if v1 then goto L_4 end
+    goto L_5
+    ::L_4::
+    return
+    ::L_5::
+    v101 = p0
+    v1 = v91
+    if v1 ~= p0 then goto L_10 end
+    return
+    ::L_10::
+    v91 = p0
+    if not p0 then goto L_32 end
+    v1 = v132
+    local v2 = 0.4
+    v1(v2)
+    v1 = task.spawn
+    v2 = function()
+        local v0 = v80
+        if v0 ~= 3 then goto L_55 end
+        v0 = v133
+        local v3 = v100
+        local v2 = v3[1]
+        local v1 = v2.id
+        v2 = true
+        v3 = 0.3
+        v0 = v0(v1, v2, v3)
+        if not v0 then goto L_38 end
+        v1 = Enum.AnimationPriority.Action2
+        v0.Priority = v1
+        v1 = 1
+        v0.TimePosition = v1
+        v3 = 8
+        v0:AdjustSpeed(v3)
+        v1 = task.delay
+        v2 = 0.1
+        v3 = function()
+            local v0 = v0
+            if not v0 then goto L_9 end
+            v0 = v0
+            local v2 = 1
+            v0:AdjustSpeed(v2)
+            ::L_9::
+            return
+        end
+        v1(v2, v3)
+        ::L_38::
+        v2 = v9
+        v1 = v2.CurrentCamera
+        v2 = task.spawn
+        v3 = function()
+            local v0 = task.wait
+            local v1 = 0.5
+            v0(v1)
+            ::L_7::
+            v0 = v74
+            if not v0 then goto L_75 end
+            v0 = v80
+            if v0 ~= 3 then goto L_75 end
+            v0 = v78
+            if v0 then goto L_75 end
+            local v2 = v77
+            v1 = v2 / 0
+            v0 = v1 * b'\x97.\xc4\x1f'
+            v2 = 0.5
+            v1 = v2 + v0
+            v2 = Vector3.new
+            local v5 = math.random
+            local v6 = -100
+            local v7 = 100
+            v5 = v5(v6, v7)
+            local v4 = v5 / 0
+            local v3 = v4 * v1
+            v6 = math.random
+            v7 = -100
+            local v8 = 100
+            v6 = v6(v7, v8)
+            v5 = v6 / 0
+            v4 = v5 * v1
+            v7 = math.random
+            v8 = -100
+            local v9 = 100
+            v7 = v7(v8, v9)
+            v6 = v7 / 0
+            v5 = v6 * v1
+            v2 = v2(v3, v4, v5)
+            v3 = v1
+            v6 = v1
+            v5 = v6.CFrame
+            v6 = CFrame.new
+            v7 = v2
+            v6 = v6(v7)
+            v4 = v5 * v6
+            v3.CFrame = v4
+            v4 = v1
+            v3 = v4.RenderStepped
+            v3:Wait()
+            goto L_7
+            ::L_75::
+            return
+        end
+        v2(v3)
+        return
+        ::L_55::
+        v0 = 1
+        v80 = v0
+        v3 = tick
+        v3 = v3()
+        v0 = v3
+        v1 = 0.225
+        v2 = v133
+        v3 = "rbxassetid://114833664438028"
+        local v4 = false
+        local v5 = 0.2
+        v2 = v2(v3, v4, v5)
+        if not v2 then goto L_76 end
+        v5 = 2
+        v2:AdjustSpeed(v5)
+        v4 = tick
+        v4 = v4()
+        v3 = v4 - v0
+        if not (v3 < v1) then goto L_101 end
+        v5 = tick
+        v5 = v5()
+        v4 = v5 - v0
+        v3 = v4 / v1
+        v5 = 1
+        local v6 = v3 * 3
+        v4 = v5 + v6
+        v77 = v4
+        v4 = task.wait
+        v4()
+        goto L_76
+        ::L_101::
+        if not v2 then goto L_107 end
+        v5 = 0.2
+        v2:Stop(v5)
+        ::L_107::
+        v3 = 2
+        v80 = v3
+        v3 = tick
+        v3 = v3()
+        v0 = v3
+        v1 = 0.33
+        v3 = v133
+        v4 = "rbxassetid://114833664438028"
+        v5 = false
+        v6 = 0.2
+        v3 = v3(v4, v5, v6)
+        if not v3 then goto L_128 end
+        v6 = 2
+        v3:AdjustSpeed(v6)
+        v5 = tick
+        v5 = v5()
+        v4 = v5 - v0
+        if not (v4 < v1) then goto L_153 end
+        v6 = tick
+        v6 = v6()
+        v5 = v6 - v0
+        v4 = v5 / v1
+        v6 = 2
+        local v7 = v4 * 3
+        v5 = v6 + v7
+        v77 = v5
+        v5 = task.wait
+        v5()
+        goto L_128
+        ::L_153::
+        if not v3 then goto L_159 end
+        v6 = 0.3
+        v3:Stop(v6)
+        ::L_159::
+        v4 = 3
+        v80 = v4
+        v4 = v133
+        v7 = v100
+        v6 = v7[1]
+        v5 = v6.id
+        v6 = true
+        v7 = 0.3
+        v4 = v4(v5, v6, v7)
+        if not v4 then goto L_195 end
+        v5 = Enum.AnimationPriority.Action2
+        v4.Priority = v5
+        v5 = 1
+        v4.TimePosition = v5
+        v7 = 8
+        v4:AdjustSpeed(v7)
+        v5 = task.delay
+        v6 = 0.1
+        v7 = function()
+            local v0 = v4
+            if not v0 then goto L_9 end
+            v0 = v4
+            local v2 = 1
+            v0:AdjustSpeed(v2)
+            ::L_9::
+            return
+        end
+        v5(v6, v7)
+        ::L_195::
+        v6 = v9
+        v5 = v6.CurrentCamera
+        v6 = task.spawn
+        v7 = function()
+            local v0 = task.wait
+            local v1 = 0.5
+            v0(v1)
+            ::L_7::
+            v0 = v74
+            if not v0 then goto L_75 end
+            v0 = v80
+            if v0 ~= 3 then goto L_75 end
+            v0 = v78
+            if v0 then goto L_75 end
+            local v2 = v77
+            v1 = v2 / 0
+            v0 = v1 * b'\x97.\xc4\x1f'
+            v2 = 0.5
+            v1 = v2 + v0
+            v2 = Vector3.new
+            local v5 = math.random
+            local v6 = -100
+            local v7 = 100
+            v5 = v5(v6, v7)
+            local v4 = v5 / 0
+            local v3 = v4 * v1
+            v6 = math.random
+            v7 = -100
+            local v8 = 100
+            v6 = v6(v7, v8)
+            v5 = v6 / 0
+            v4 = v5 * v1
+            v7 = math.random
+            v8 = -100
+            local v9 = 100
+            v7 = v7(v8, v9)
+            v6 = v7 / 0
+            v5 = v6 * v1
+            v2 = v2(v3, v4, v5)
+            v3 = v5
+            v6 = v5
+            v5 = v6.CFrame
+            v6 = CFrame.new
+            v7 = v2
+            v6 = v6(v7)
+            v4 = v5 * v6
+            v3.CFrame = v4
+            v4 = v1
+            v3 = v4.RenderStepped
+            v3:Wait()
+            goto L_7
+            ::L_75::
+            return
+        end
+        v6(v7)
+        v5 = tick
+        v5 = v5()
+        ::L_216::
+        v6 = v91
+        if v6 == nil then goto L_248 end
+        v7 = tick
+        v7 = v7()
+        v6 = v7 - v5
+        local v8 = v6 / 0
+        local v9 = 1
+        v7 = math.min
+        v7 = v7(v8, v9)
+        v9 = 5
+        local v10 = v7 * 3
+        v8 = v9 + v10
+        currentStage3Multiplier = v8
+        v8 = currentStage3Multiplier
+        v77 = v8
+        v8 = task.wait
+        v8()
+        goto L_216
+        ::L_248::
+        return
+    end
+    v1 = v1(v2)
+    v96 = v1
+    return
+    ::L_32::
+    v1 = v132
+    v2 = 0.8
+    v1(v2)
+    v1 = v133
+    v2 = v99
+    local v3 = true
+    local v4 = 0.8
+    v1(v2, v3, v4)
+    v1 = 1
+    v77 = v1
+    v1 = 1
+    v80 = v1
+    return
+end
+v190 = function()
+    local v1 = v6
+    local v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_14 end
+    local v5 = "Humanoid"
+    local v3 = v0:FindFirstChildOfClass(v5)
+    v1 = v3
+    ::L_14::
+    v3 = v9
+    local v2 = v3.CurrentCamera
+    if not v1 then goto L_20 end
+    if v2 then goto L_26 end
+    v3 = Vector3.new
+    v3 = v3()
+    return v3 --[[..top]]
+    v5 = Vector3.new
+    v5 = v5()
+    v3 = v5
+    local v4 = false
+    v5 = v2
+    local v7 = Enum.KeyCode.W
+    v5 = v5:IsKeyDown(v7)
+    if not v5 then goto L_51 end
+    local v6 = v2.CFrame
+    v5 = v6.LookVector
+    v3 = v3 + v5
+    v4 = true
+    ::L_51::
+    v5 = v2
+    v7 = Enum.KeyCode.S
+    v5 = v5:IsKeyDown(v7)
+    if not v5 then goto L_69 end
+    v6 = v2.CFrame
+    v5 = v6.LookVector
+    v3 = v3 - v5
+    v4 = true
+    ::L_69::
+    v5 = v2
+    v7 = Enum.KeyCode.A
+    v5 = v5:IsKeyDown(v7)
+    if not v5 then goto L_87 end
+    v6 = v2.CFrame
+    v5 = v6.RightVector
+    v3 = v3 - v5
+    v4 = true
+    ::L_87::
+    v5 = v2
+    v7 = Enum.KeyCode.D
+    v5 = v5:IsKeyDown(v7)
+    if not v5 then goto L_105 end
+    v6 = v2.CFrame
+    v5 = v6.RightVector
+    v3 = v3 + v5
+    v4 = true
+    v5 = Vector3.new
+    v6 = 0
+    v7 = 0
+    local v8 = 0
+    v5 = v5(v6, v7, v8)
+    v6 = v2
+    v8 = Enum.KeyCode.Space
+    v6 = v6:IsKeyDown(v8)
+    if not v6 then goto L_140 end
+    v7 = v80
+    if v7 ~= 3 then goto L_128 end
+    v6 = 2
+    goto L_129
+    ::L_128::
+    v6 = 1
+    v7 = Vector3.new
+    v8 = 0
+    local v10 = 1
+    local v9 = v10 * v6
+    v10 = 0
+    v7 = v7(v8, v9, v10)
+    v5 = v5 + v7
+    v4 = true
+    ::L_140::
+    v6 = v2
+    v8 = Enum.KeyCode.LeftShift
+    v6 = v6:IsKeyDown(v8)
+    if not v6 then goto L_167 end
+    v7 = v80
+    if v7 ~= 3 then goto L_155 end
+    v6 = 10
+    goto L_156
+    ::L_155::
+    v6 = 1
+    v7 = Vector3.new
+    v8 = 0
+    v10 = 1
+    v9 = v10 * v6
+    v10 = 0
+    v7 = v7(v8, v9, v10)
+    v5 = v5 - v7
+    v4 = true
+    ::L_167::
+    v3 = v3 + v5
+    if v4 then goto L_262 end
+    v7 = v1.MoveDirection
+    v6 = v7.Magnitude
+    v7 = 0.05
+    if not (v7 < v6) then goto L_262 end
+    v6 = v1.MoveDirection
+    v9 = Vector3.new
+    local v12 = v2.CFrame
+    local v11 = v12.LookVector
+    v10 = v11.X
+    v11 = 0
+    local v14 = v2.CFrame
+    local v13 = v14.LookVector
+    v12 = v13.Z
+    v9 = v9(v10, v11, v12)
+    v7 = v9.Unit
+    v9 = Vector3.new
+    v12 = v2.CFrame
+    v11 = v12.RightVector
+    v10 = v11.X
+    v11 = 0
+    v14 = v2.CFrame
+    v13 = v14.RightVector
+    v12 = v13.Z
+    v9 = v9(v10, v11, v12)
+    v8 = v9.Unit
+    v13 = v7
+    v11 = v6:Dot(v13)
+    v9 = v11
+    v12 = v8
+    v10 = v6:Dot(v12)
+    v13 = v2.CFrame
+    v12 = v13.RightVector
+    v11 = v12 * v10
+    v3 = v3 + v11
+    v13 = v2.CFrame
+    v12 = v13.LookVector
+    v11 = v12 * v9
+    v3 = v3 + v11
+    v7 = v3.Magnitude
+    v8 = 0
+    if not (v8 < v7) then goto L_272 end
+    v6 = v3.Unit
+    if v6 then goto L_277 end
+    v6 = Vector3.new
+    v6 = v6()
+    ::L_277::
+    return v6
+end
+v191 = function(p0, p1)
+    local v2 = v78
+    if v2 then goto L_8 end
+    v2 = v79
+    if v2 then goto L_8 end
+    v2 = v82
+    if not v2 then goto L_8 end
+    goto L_9
+    ::L_8::
+    return
+    ::L_9::
+    v2 = v80
+    local v3 = 2
+    if v3 <= v2 then goto L_14 end
+    return
+    ::L_14::
+    v2 = true
+    v78 = v2
+    v2 = true
+    v79 = v2
+    v2 = nil
+    v86 = v2
+    v2 = v132
+    v3 = 0.1
+    v2(v3)
+    v3 = v6
+    v2 = v3.Character
+    v3 = v2
+    if not v3 then goto L_36 end
+    local v10 = "HumanoidRootPart"
+    local v8 = v2:FindFirstChild(v10)
+    v3 = v8
+    ::L_36::
+    local v4 = v2
+    if not v4 then goto L_45 end
+    v10 = "Humanoid"
+    v8 = v2:FindFirstChildOfClass(v10)
+    v4 = v8
+    ::L_45::
+    if not p1 then goto L_50 end
+    local v5 = p1.Color
+    if v5 then goto L_59 end
+    v8 = Color3.fromRGB
+    local v9 = 100
+    v10 = 100
+    local v11 = 100
+    v8 = v8(v9, v10, v11)
+    v5 = v8
+    ::L_59::
+    if not p1 then goto L_64 end
+    local v6 = p1.Material
+    if v6 then goto L_68 end
+    v6 = Enum.Material.Plastic
+    ::L_68::
+    local v7 = v77
+    v8 = v7 / 0
+    v9 = task.spawn
+    v10 = function()
+        local v2 = 15
+        local v3 = v8
+        local v1 = v2 * v3
+        local v0 = math.floor
+        v0 = v0(v1)
+        v3 = 1
+        v1 = v0
+        v2 = 1
+        if (v2 > 0 and v3 > v1) or (v2 <= 0 and v3 < v1) then goto L_178 end
+        ::L_13::
+        local v7 = v3 / v0
+        local v6 = v7 * b'\x8e.\xc3\x1c'
+        local v4 = v6 * b'\x8e.\xc3\x1c'
+        v6 = math.random
+        v7 = 4
+        local v8 = 12
+        v6 = v6(v7, v8)
+        v7 = v8
+        local v5 = v6 * v7
+        local v9 = Vector3.new
+        local v12 = v4
+        local v11 = math.cos
+        v11 = v11(v12)
+        local v10 = v11 * v5
+        v11 = 0
+        local v14 = v4
+        local v13 = math.sin
+        v13 = v13(v14)
+        v12 = v13 * v5
+        v9 = v9(v10, v11, v12)
+        v6 = v9
+        v10 = math.random
+        v11 = 100
+        v12 = 300
+        v10 = v10(v11, v12)
+        v9 = v10 / 0
+        v10 = v8
+        v7 = v9 * v10
+        v8 = Instance.new
+        v9 = "Part"
+        v8 = v8(v9)
+        v9 = Vector3.new
+        v10 = v7
+        v11 = v7
+        v12 = v7
+        v9 = v9(v10, v11, v12)
+        v8.Size = v9
+        v11 = p0
+        v10 = v11 + v6
+        v11 = Vector3.new
+        v12 = 0
+        v13 = -1
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v9 = v10 + v11
+        v8.Position = v9
+        v9 = v5
+        v8.Color = v9
+        v9 = v6
+        v8.Material = v9
+        v9 = false
+        v8.CanCollide = v9
+        v9 = false
+        v8.Anchored = v9
+        v9 = workspace
+        v8.Parent = v9
+        v10 = 30
+        v11 = v8
+        v9 = v10 * v11
+        v11 = Vector3.new
+        v12 = 0
+        v13 = v9
+        v14 = 0
+        v11 = v11(v12, v13, v14)
+        v13 = v6.Unit
+        local v15 = 10
+        local v16 = v8
+        v14 = v15 * v16
+        v12 = v13 * v14
+        v10 = v11 + v12
+        v8.AssemblyLinearVelocity = v10
+        v11 = Vector3.new
+        v12 = math.random
+        v13 = -20
+        v14 = 20
+        v12 = v12(v13, v14)
+        v13 = math.random
+        v14 = -20
+        v15 = 20
+        v13 = v13(v14, v15)
+        v14 = math.random
+        v15 = -20
+        v16 = 20
+        v14 = v14(v15, v16)
+        v11 = v11(v12 --[[..top]])
+        v8.AssemblyAngularVelocity = v11
+        v11 = v10
+        v13 = v8
+        v14 = 2.5
+        v11:AddItem(v13, v14)
+        v11 = task.spawn
+        v12 = function()
+            local v0 = task.wait
+            local v1 = 1.5
+            v0(v1)
+            v0 = v11
+            local v2 = v8
+            local v3 = TweenInfo.new
+            local v4 = 1
+            v3 = v3(v4)
+            v4 = {}
+            local v5 = 1
+            v4.Transparency = v5
+            v0 = v0:Create(v2, v3, v4)
+            v0:Play()
+            return
+        end
+        v11(v12)
+        v3 = v3 + v2
+        if (v2 > 0 and v3 <= v1) or (v2 <= 0 and v3 >= v1) then goto L_13 end
+        ::L_178::
+        return
+    end
+    v9(v10)
+    v9 = v8 * 0.1
+    local v12 = v9
+    v10 = v12.CurrentCamera
+    v11 = tick
+    v11 = v11()
+    v12 = task.spawn
+    local v14 = 0.8
+    local v13 = function()
+        local v1 = tick
+        v1 = v1()
+        local v2 = v11
+        local v0 = v1 - v2
+        v1 = v14
+        if not (v0 < v1) then goto L_70 end
+        v0 = Vector3.new
+        local v3 = math.random
+        local v4 = -100
+        local v5 = 100
+        v3 = v3(v4, v5)
+        v2 = v3 / 0
+        v3 = v9
+        v1 = v2 * v3
+        v4 = math.random
+        v5 = -100
+        local v6 = 100
+        v4 = v4(v5, v6)
+        v3 = v4 / 0
+        v4 = v9
+        v2 = v3 * v4
+        v5 = math.random
+        v6 = -100
+        local v7 = 100
+        v5 = v5(v6, v7)
+        v4 = v5 / 0
+        v5 = v9
+        v3 = v4 * v5
+        v0 = v0(v1, v2, v3)
+        v1 = v10
+        v4 = v10
+        v3 = v4.CFrame
+        v4 = CFrame.new
+        v5 = v0
+        v4 = v4(v5)
+        v2 = v3 * v4
+        v1.CFrame = v2
+        v2 = v1
+        v1 = v2.RenderStepped
+        v1:Wait()
+        goto L_1
+        ::L_70::
+        return
+    end
+    v12(v13)
+    v9 = v93
+    if not v9 then goto L_118 end
+    v9 = v93
+    v10 = Vector3.new
+    v11 = 0
+    v12 = 0
+    v13 = 0
+    v10 = v10(v11, v12, v13)
+    v9.velocity = v10
+    ::L_118::
+    if not v3 then goto L_141 end
+    v9 = Vector3.new
+    v10 = 0
+    v11 = 0
+    v12 = 0
+    v9 = v9(v10, v11, v12)
+    v3.AssemblyLinearVelocity = v9
+    v9 = Vector3.new
+    v10 = 0
+    v11 = 0
+    v12 = 0
+    v9 = v9(v10, v11, v12)
+    v3.AssemblyAngularVelocity = v9
+    ::L_141::
+    if not v3 then goto L_260 end
+    if not v4 then goto L_260 end
+    v12 = v3.Size
+    v11 = v12.Y
+    v10 = v11 / 0
+    v11 = v4.HipHeight
+    v9 = v10 + v11
+    v12 = p0.Y
+    v10 = v12 + v9
+    v12 = v3.CFrame
+    v11 = v12.LookVector
+    v14 = Vector3.new
+    local v15 = v11.X
+    local v16 = 0
+    local v17 = v11.Z
+    v14 = v14(v15, v16, v17)
+    v12 = v14.Unit
+    v13 = TweenInfo.new
+    v14 = 0.08
+    v15 = Enum.EasingStyle.Quad
+    v16 = Enum.EasingDirection.Out
+    v13 = v13(v14, v15, v16)
+    v14 = CFrame.lookAt
+    v15 = Vector3.new
+    v17 = v3.Position
+    v16 = v17.X
+    v17 = v10
+    local v19 = v3.Position
+    local v18 = v19.Z
+    v15 = v15(v16, v17, v18)
+    v17 = Vector3.new
+    v19 = v3.Position
+    v18 = v19.X
+    v19 = v10
+    local v21 = v3.Position
+    local v20 = v21.Z
+    v17 = v17(v18, v19, v20)
+    v16 = v17 + v12
+    v14 = v14(v15, v16)
+    v15 = v11
+    v17 = v3
+    v18 = v13
+    v19 = {}
+    v19.CFrame = v14
+    v15 = v15:Create(v17, v18, v19)
+    v15:Play()
+    v15 = task.wait
+    v16 = 0.08
+    v15(v16)
+    v3.CFrame = v14
+    ::L_260::
+    v9 = v133
+    v10 = "rbxassetid://79698004825744"
+    v11 = false
+    v12 = 0.1
+    v9 = v9(v10, v11, v12)
+    if not v9 then goto L_423 end
+    v12 = 2
+    v9:AdjustSpeed(v12)
+    v13 = 0
+    v16 = v9.Length
+    v15 = v16 / 0
+    v14 = v15 - 0.1
+    v12 = math.max
+    v12 = v12(v13, v14)
+    v10 = v12
+    v11 = tick
+    v11 = v11()
+    v13 = tick
+    v13 = v13()
+    v12 = v13 - v11
+    if not (v12 < v10) then goto L_351 end
+    v12 = v74
+    if v12 then goto L_345 end
+    v14 = 0.1
+    v9:Stop(v14)
+    if not v4 then goto L_313 end
+    v12 = true
+    v4.AutoRotate = v12
+    v12 = false
+    v4.PlatformStand = v12
+    ::L_313::
+    v13 = v9
+    v12 = v13.CurrentCamera
+    if not v12 then goto L_329 end
+    if not v4 then goto L_329 end
+    v12.CameraSubject = v4
+    v13 = Enum.CameraType.Custom
+    v12.CameraType = v13
+    ::L_329::
+    v13 = v132
+    v14 = 0
+    v13(v14)
+    v13 = false
+    v78 = v13
+    v13 = nil
+    v91 = v13
+    v13 = task.delay
+    v14 = 0.3
+    v15 = function()
+        local v0 = false
+        v79 = v0
+        return
+    end
+    v13(v14, v15)
+    return
+    v12 = task.wait
+    v12()
+    goto L_289
+    ::L_351::
+    v12 = v74
+    if not v12 then goto L_423 end
+    v12 = 1
+    v80 = v12
+    v12 = v133
+    v13 = v99
+    v14 = true
+    v15 = 0.5
+    v12(v13, v14, v15)
+    v12 = tick
+    v12 = v12()
+    v14 = tick
+    v14 = v14()
+    v13 = v14 - v12
+    v14 = 0.5
+    if not (v13 < v14) then goto L_423 end
+    v13 = v74
+    if v13 then goto L_417 end
+    if not v4 then goto L_385 end
+    v13 = true
+    v4.AutoRotate = v13
+    v13 = false
+    v4.PlatformStand = v13
+    ::L_385::
+    v14 = v9
+    v13 = v14.CurrentCamera
+    if not v13 then goto L_401 end
+    if not v4 then goto L_401 end
+    v13.CameraSubject = v4
+    v14 = Enum.CameraType.Custom
+    v13.CameraType = v14
+    ::L_401::
+    v14 = v132
+    v15 = 0
+    v14(v15)
+    v14 = false
+    v78 = v14
+    v14 = nil
+    v91 = v14
+    v14 = task.delay
+    v15 = 0.3
+    v16 = function()
+        local v0 = false
+        v79 = v0
+        return
+    end
+    v14(v15, v16)
+    return
+    v13 = task.wait
+    v13()
+    goto L_365
+    ::L_423::
+    v10 = false
+    v78 = v10
+    v10 = nil
+    v91 = v10
+    v10 = task.delay
+    v11 = 0.3
+    v12 = function()
+        local v0 = false
+        v79 = v0
+        return
+    end
+    v10(v11, v12)
+    return
+end
+v122 = function()
+    local v0 = v92
+    if not v0 then goto L_8 end
+    v0 = v92
+    v0:Destroy()
+    ::L_8::
+    v0 = v93
+    if not v0 then goto L_15 end
+    v0 = v93
+    v0:Destroy()
+    ::L_15::
+    local v1 = v94
+    v0 = v1.camPart
+    if not v0 then goto L_28 end
+    v1 = v94
+    v0 = v1.camPart
+    v0:Destroy()
+    ::L_28::
+    v0 = v132
+    v0()
+    v0 = nil
+    v91 = v0
+    v0 = 1
+    v77 = v0
+    v0 = 1
+    v80 = v0
+    v0 = nil
+    v86 = v0
+    v0 = false
+    v85 = v0
+    v0 = v75
+    if not v0 then goto L_49 end
+    v0 = v75
+    v0:Destroy()
+    v0 = nil
+    v75 = v0
+    ::L_49::
+    v1 = v6
+    v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_62 end
+    local v5 = "Humanoid"
+    local v3 = v0:FindFirstChildOfClass(v5)
+    v1 = v3
+    ::L_62::
+    v3 = v9
+    local v2 = v3.CurrentCamera
+    if not v2 then goto L_127 end
+    if not v1 then goto L_127 end
+    v2.CameraSubject = v1
+    v3 = Enum.CameraType.Custom
+    v2.CameraType = v3
+    v3 = true
+    v1.AutoRotate = v3
+    v3 = false
+    v1.PlatformStand = v3
+    v3 = Vector3.new
+    local v4 = 0
+    v5 = 0
+    local v6 = 0
+    v3 = v3(v4, v5, v6)
+    v1.CameraOffset = v3
+    v3 = v11
+    v5 = v2
+    v6 = TweenInfo.new
+    local v7 = 0.7
+    local v8 = Enum.EasingStyle.Quad
+    local v9 = Enum.EasingDirection.Out
+    v6 = v6(v7, v8, v9)
+    v7 = {}
+    v8 = 70
+    v7.FieldOfView = v8
+    v3 = v3:Create(v5, v6, v7)
+    v3:Play()
+    ::L_127::
+    v4 = v94
+    v3 = v4.flyLoop
+    if not v3 then goto L_145 end
+    v4 = v94
+    v3 = v4.flyLoop
+    v3:Disconnect()
+    v3 = v94
+    v4 = nil
+    v3.flyLoop = v4
+    ::L_145::
+    v3 = v162
+    v4 = false
+    v3(v4)
+    return
+end
+v121 = function()
+    local v1 = v6
+    local v0 = v1.Character
+    v1 = v0
+    if not v1 then goto L_14 end
+    local v7 = "Humanoid"
+    local v5 = v0:FindFirstChildOfClass(v7)
+    v1 = v5
+    ::L_14::
+    local v2 = v0
+    if not v2 then goto L_23 end
+    v7 = "HumanoidRootPart"
+    v5 = v0:FindFirstChild(v7)
+    v2 = v5
+    ::L_23::
+    local v3 = v0
+    if not v3 then goto L_32 end
+    v7 = "Head"
+    v5 = v0:FindFirstChild(v7)
+    v3 = v5
+    ::L_32::
+    v5 = v9
+    local v4 = v5.CurrentCamera
+    if not v2 then goto L_39 end
+    if not v1 then goto L_39 end
+    if v4 then goto L_40 end
+    ::L_39::
+    return
+    ::L_40::
+    v5 = v81
+    if v5 then goto L_52 end
+    v5 = task.spawn
+    local v6 = function()
+        local v0 = v2
+        local v1 = true
+        v0.Anchored = v1
+        v0 = Instance.new
+        v1 = "Animation"
+        v0 = v0(v1)
+        v1 = "rbxassetid://79698004825744"
+        v0.AnimationId = v1
+        v1 = v1
+        local v3 = v0
+        v1 = v1:LoadAnimation(v3)
+        v1:Play()
+        v1:Stop()
+        v3 = v1
+        local v2 = v3.Heartbeat
+        v2:Wait()
+        v2 = v2
+        v3 = false
+        v2.Anchored = v3
+        v2 = true
+        v81 = v2
+        return
+    end
+    v5(v6)
+    ::L_52::
+    v5 = false
+    v1.AutoRotate = v5
+    v5 = true
+    v1.PlatformStand = v5
+    v5 = v75
+    if v5 then goto L_116 end
+    v5 = Instance.new
+    v6 = "Part"
+    v5 = v5(v6)
+    v75 = v5
+    v5 = v75
+    v6 = "MobileFlyGroundPart"
+    v5.Name = v6
+    v5 = v75
+    v6 = Vector3.new
+    v7 = 10
+    local v8 = 10
+    local v9 = 10
+    v6 = v6(v7, v8, v9)
+    v5.Size = v6
+    v5 = v75
+    v6 = 1
+    v5.Transparency = v6
+    v5 = v75
+    v6 = false
+    v5.CanCollide = v6
+    v5 = v75
+    v6 = false
+    v5.Anchored = v6
+    v5 = v75
+    v6 = true
+    v5.Massless = v6
+    v5 = v75
+    v6 = workspace
+    v5.Parent = v6
+    v5 = Instance.new
+    v6 = "BodyGyro"
+    v5 = v5(v6)
+    v92 = v5
+    v5 = v92
+    v6 = 40000
+    v5.P = v6
+    v5 = v92
+    v6 = 500
+    v5.D = v6
+    v5 = v92
+    v6 = Vector3.new
+    v7 = 9000000000
+    v8 = 9000000000
+    v9 = 9000000000
+    v6 = v6(v7, v8, v9)
+    v5.maxTorque = v6
+    v5 = v92
+    v5.Parent = v2
+    v5 = Instance.new
+    v6 = "BodyVelocity"
+    v5 = v5(v6)
+    v93 = v5
+    v5 = v93
+    v6 = Vector3.zero
+    v5.velocity = v6
+    v5 = v93
+    v6 = Vector3.new
+    v7 = 9000000000
+    v8 = 9000000000
+    v9 = 9000000000
+    v6 = v6(v7, v8, v9)
+    v5.maxForce = v6
+    v5 = v93
+    v5.Parent = v2
+    if not v3 then goto L_259 end
+    v5 = Instance.new
+    v6 = "Part"
+    v5 = v5(v6)
+    v6 = "CamFocus"
+    v5.Name = v6
+    v6 = 1
+    v5.Transparency = v6
+    v6 = false
+    v5.CanCollide = v6
+    v6 = true
+    v5.Massless = v6
+    v6 = Vector3.new
+    v7 = 0.1
+    v8 = 0.1
+    v9 = 0.1
+    v6 = v6(v7, v8, v9)
+    v5.Size = v6
+    v5.Parent = v0
+    v6 = Instance.new
+    v7 = "Weld"
+    v6 = v6(v7)
+    v6.Part0 = v3
+    v6.Part1 = v5
+    v7 = CFrame.new
+    v8 = 0
+    v9 = 0.5
+    local v10 = 0
+    v7 = v7(v8, v9, v10)
+    v6.C0 = v7
+    v6.Parent = v5
+    v4.CameraSubject = v5
+    v7 = v94
+    v7.camPart = v5
+    v7 = v94
+    v7.camWeld = v6
+    ::L_259::
+    v5 = v94
+    v7 = v1
+    v6 = v7.RenderStepped
+    v8 = function(p0)
+        local v1 = v74
+        if not v1 then goto L_11 end
+        v1 = v2
+        if not v1 then goto L_11 end
+        v1 = v4
+        if not v1 then goto L_11 end
+        v1 = v78
+        if v1 then goto L_11 end
+        v1 = v85
+        if not v1 then goto L_12 end
+        ::L_11::
+        return
+        ::L_12::
+        local v3 = v190
+        v3 = v3()
+        v1 = v3
+        local v2 = {}
+        v3 = v0
+        local v4 = v75
+        v2[1] = v3
+        v2[2] = v4
+        v3 = ipairs
+        v4 = v0
+        v4 = v4:GetPlayers()
+        local v5
+        v3, v4, v5 = v3(v4 --[[..top]])
+        goto L_45 -- FORGPREP(v3)
+        local v8 = v7.Character
+        if not v8 then goto L_45 end
+        local v10 = v7.Character
+        local v9 = v2
+        v8 = table.insert
+        v8(v9, v10)
+        ::L_45::
+        v6, v7 = v3(v4, v5)
+        if v6 ~= nil then v5 = v6; goto L_32 end
+        v3 = RaycastParams.new
+        v3 = v3()
+        v3.FilterDescendantsInstances = v2
+        v4 = Enum.RaycastFilterType.Exclude
+        v3.FilterType = v4
+        v6 = v93
+        v5 = v6.velocity
+        v4 = v5.Y
+        v6 = -5
+        if v4 < v6 then goto L_73 end
+        v5 = false
+        goto L_74
+        ::L_73::
+        v5 = true
+        if not v5 then goto L_118 end
+        v6 = v86
+        if v6 == nil then goto L_120 end
+        v6 = workspace
+        v9 = v2
+        v8 = v9.Position
+        v9 = Vector3.new
+        v10 = 0
+        local v11 = -500
+        local v12 = 0
+        v9 = v9(v10, v11, v12)
+        v10 = v3
+        v6 = v6:Raycast(v8, v9, v10)
+        if not v6 then goto L_115 end
+        v10 = v2
+        v9 = v10.Position
+        v8 = v9.Y
+        v10 = v6.Position
+        v9 = v10.Y
+        v7 = v8 - v9
+        if v7 then goto L_116 end
+        ::L_115::
+        v7 = 999
+        ::L_116::
+        v86 = v7
+        goto L_120
+        ::L_118::
+        v6 = nil
+        v86 = v6
+        ::L_120::
+        v7 = 3
+        local v13 = v93
+        v12 = v13.velocity
+        v11 = v12.Magnitude
+        v10 = v11 * p0
+        v9 = v10 * b'\x8a?\xd6\x1d\x96\xfb'
+        v8 = v9 + False
+        v6 = math.max
+        v6 = v6(v7, v8)
+        v7 = workspace
+        v10 = v2
+        v9 = v10.Position
+        v10 = Vector3.new
+        v11 = 0
+        v12 = -v6
+        v13 = 0
+        v10 = v10(v11, v12, v13)
+        v11 = v3
+        v7 = v7:Raycast(v9, v10, v11)
+        if not v7 then goto L_210 end
+        v8 = v7.Instance
+        if not v8 then goto L_210 end
+        v8 = v82
+        if not v8 then goto L_210 end
+        if not v5 then goto L_210 end
+        v9 = v7.Instance
+        v8 = v9.CanCollide
+        if not v8 then goto L_210 end
+        v9 = v7.Instance
+        v8 = v9.Transparency
+        v9 = 0.75
+        if not (v8 <= v9) then goto L_210 end
+        v8 = v80
+        v9 = 2
+        if v9 <= v8 then goto L_186 end
+        goto L_210
+        ::L_186::
+        v10 = v93
+        v9 = v10.velocity
+        v8 = v9.Magnitude
+        v9 = 30
+        if not (v9 < v8) then goto L_210 end
+        v9 = v86
+        v8 = v9 or b'\x8a?\xd6\x1d\x96\xfb'
+        v9 = 5
+        if not (v9 <= v8) then goto L_210 end
+        v8 = v191
+        v9 = v7.Position
+        v10 = v7.Instance
+        v8(v9, v10)
+        return
+        v8 = v1.Magnitude
+        v9 = 0
+        if not (v9 < v8) then goto L_410 end
+        v10 = 33.8
+        v11 = v77
+        v9 = v10 * v11
+        v11 = v88
+        v12 = v87
+        v10 = v11[v12]
+        v8 = v9 * v10
+        v9 = v93
+        v10 = v1 * v8
+        v9.velocity = v10
+        v9 = v27
+        if not v9 then goto L_265 end
+        v9 = v92
+        v11 = v92
+        v10 = v11.CFrame
+        v12 = CFrame.lookAt
+        local v14 = v2
+        v13 = v14.Position
+        local v16 = v2
+        local v15 = v16.Position
+        local v18 = v4
+        local v17 = v18.CFrame
+        v16 = v17.LookVector
+        v14 = v15 + v16
+        v12 = v12(v13, v14)
+        v13 = 0.15
+        v10 = v10:Lerp(v12, v13)
+        v9.CFrame = v10
+        goto L_343
+        ::L_265::
+        v9 = v21
+        if not v9 then goto L_295 end
+        v9 = v92
+        v11 = v92
+        v10 = v11.CFrame
+        v12 = CFrame.lookAt
+        v14 = v2
+        v13 = v14.Position
+        v16 = v2
+        v15 = v16.Position
+        v14 = v15 + v1
+        v12 = v12(v13, v14)
+        v13 = 0.15
+        v10 = v10:Lerp(v12, v13)
+        v9.CFrame = v10
+        goto L_343
+        v9 = Vector3.new
+        v10 = v1.X
+        v11 = 0
+        v12 = v1.Z
+        v9 = v9(v10, v11, v12)
+        v10 = v9.Magnitude
+        v11 = 0.05
+        if not (v11 < v10) then goto L_343 end
+        v10 = v92
+        v12 = v92
+        v11 = v12.CFrame
+        v13 = CFrame.lookAt
+        v15 = v2
+        v14 = v15.Position
+        v17 = v2
+        v16 = v17.Position
+        v17 = v9.Unit
+        v15 = v16 + v17
+        v13 = v13(v14, v15)
+        v14 = 0.15
+        v11 = v11:Lerp(v13, v14)
+        v10.CFrame = v11
+        ::L_343::
+        v9 = v120
+        v10 = true
+        v9(v10)
+        v9 = v80
+        if v9 == 3 then goto L_350 end
+        goto L_380
+        ::L_350::
+        v10 = v4
+        v9 = v10.FieldOfView
+        v10 = 89.9
+        if not (v9 < v10) then goto L_522 end
+        v9 = v11
+        v11 = v4
+        v12 = TweenInfo.new
+        v13 = 0.35
+        v12 = v12(v13)
+        v13 = {}
+        v14 = 90
+        v13.FieldOfView = v14
+        v9 = v9:Create(v11, v12, v13)
+        v9:Play()
+        goto L_522
+        ::L_380::
+        v10 = v4
+        v9 = v10.FieldOfView
+        v10 = 70.1
+        if not (v10 < v9) then goto L_522 end
+        v9 = v11
+        v11 = v4
+        v12 = TweenInfo.new
+        v13 = 0.7
+        v12 = v12(v13)
+        v13 = {}
+        v14 = 70
+        v13.FieldOfView = v14
+        v9 = v9:Create(v11, v12, v13)
+        v9:Play()
+        goto L_522
+        ::L_410::
+        v8 = v93
+        v9 = Vector3.zero
+        v8.velocity = v9
+        v8 = v27
+        if not v8 then goto L_455 end
+        v8 = v92
+        v10 = v92
+        v9 = v10.CFrame
+        v11 = CFrame.lookAt
+        v13 = v2
+        v12 = v13.Position
+        v15 = v2
+        v14 = v15.Position
+        v17 = v4
+        v16 = v17.CFrame
+        v15 = v16.LookVector
+        v13 = v14 + v15
+        v11 = v11(v12, v13)
+        v12 = 0.1
+        v9 = v9:Lerp(v11, v12)
+        v8.CFrame = v9
+        goto L_491
+        ::L_455::
+        v8 = v21
+        if not v8 then goto L_491 end
+        v8 = v92
+        v10 = v92
+        v9 = v10.CFrame
+        v11 = CFrame.lookAt
+        v13 = v2
+        v12 = v13.Position
+        v15 = v2
+        v14 = v15.Position
+        v17 = v4
+        v16 = v17.CFrame
+        v15 = v16.LookVector
+        v13 = v14 + v15
+        v11 = v11(v12, v13)
+        v12 = 0.1
+        v9 = v9:Lerp(v11, v12)
+        v8.CFrame = v9
+        ::L_491::
+        v8 = v120
+        v9 = false
+        v8(v9)
+        v9 = v4
+        v8 = v9.FieldOfView
+        if v8 == 70 then goto L_522 end
+        v8 = v11
+        v10 = v4
+        v11 = TweenInfo.new
+        v12 = 0.7
+        v11 = v11(v12)
+        v12 = {}
+        v13 = 70
+        v12.FieldOfView = v13
+        v8 = v8:Create(v10, v11, v12)
+        v8:Play()
+        v8 = pcall
+        v9 = function()
+            local v0 = v75
+            if not v0 then goto L_31 end
+            v0 = v2
+            if not v0 then goto L_31 end
+            v0 = v75
+            local v3 = v2
+            local v2 = v3.CFrame
+            v3 = CFrame.new
+            local v4 = 0
+            local v10 = v2
+            local v9 = v10.Size
+            local v8 = v9.Y
+            local v7 = v8 / 0
+            local v6 = -v7
+            local v5 = v6 - b'\xa0\t\xc5\x15\x89\xed'
+            v6 = 0
+            v3 = v3(v4, v5, v6)
+            local v1 = v2 * v3
+            v0.CFrame = v1
+            ::L_31::
+            return
+        end
+        v8(v9)
+        return
+    end
+    v6 = v6:Connect(v8)
+    v5.flyLoop = v6
+    v5 = v120
+    v6 = false
+    v5(v6)
+    v5 = v161
+    v5()
+    return
+end
+v192 = function()
+    local v0 = v23
+    if not v0 then goto L_24 end
+    v0 = v134
+    local v1 = false
+    v0.Visible = v1
+    v0 = v135
+    v1 = false
+    v0.Visible = v1
+    v0 = v177
+    v1 = false
+    v0.Visible = v1
+    v0 = v181
+    v1 = false
+    v0.Visible = v1
+    return
+    ::L_24::
+    v0 = v74
+    if not v0 then goto L_46 end
+    v0 = v134
+    v1 = true
+    v0.Visible = v1
+    v0 = v135
+    v1 = true
+    v0.Visible = v1
+    v0 = v177
+    v1 = true
+    v0.Visible = v1
+    v0 = v181
+    v1 = true
+    v0.Visible = v1
+    ::L_46::
+    return
+end
+local v193 = v45.MouseButton1Click
+local v195 = function()
+    local v1 = v23
+    local v0 = not v1
+    v23 = v0
+    v0 = v45
+    local v2 = v23
+    if not v2 then goto L_10 end
+    v1 = "show buttons"
+    goto L_12
+    v1 = "hide buttons"
+    v0.Text = v1
+    v0 = v23
+    if not v0 then goto L_38 end
+    v0 = v134
+    v1 = false
+    v0.Visible = v1
+    v0 = v135
+    v1 = false
+    v0.Visible = v1
+    v0 = v177
+    v1 = false
+    v0.Visible = v1
+    v0 = v181
+    v1 = false
+    v0.Visible = v1
+    return
+    ::L_38::
+    v0 = v74
+    if not v0 then goto L_60 end
+    v0 = v134
+    v1 = true
+    v0.Visible = v1
+    v0 = v135
+    v1 = true
+    v0.Visible = v1
+    v0 = v177
+    v1 = true
+    v0.Visible = v1
+    v0 = v181
+    v1 = true
+    v0.Visible = v1
+    ::L_60::
+    return
+end
+v193:Connect(v195)
+v193 = v29
+local v194 = v30
+v195 = function()
+    local v1 = v74
+    local v0 = not v1
+    v74 = v0
+    v0 = v31
+    local v2 = "Homelander: "
+    local v4 = v74
+    if not v4 then goto L_12 end
+    local v3 = "ON"
+    goto L_14
+    v3 = "OFF"
+    ::L_14::
+    v1 = v2 .. v3
+    v0.Text = v1
+    v0 = v74
+    if v0 then goto L_22 end
+    v0 = false
+    v78 = v0
+    ::L_22::
+    v0 = v74
+    if not v0 then goto L_52 end
+    v0 = v23
+    if v0 then goto L_46 end
+    v0 = v134
+    v1 = true
+    v0.Visible = v1
+    v0 = v135
+    v1 = true
+    v0.Visible = v1
+    v0 = v177
+    v1 = true
+    v0.Visible = v1
+    v0 = v181
+    v1 = true
+    v0.Visible = v1
+    ::L_46::
+    v0 = v35
+    v1 = true
+    v0.Visible = v1
+    goto L_77
+    ::L_52::
+    v0 = v134
+    v1 = false
+    v0.Visible = v1
+    v0 = v135
+    v1 = false
+    v0.Visible = v1
+    v0 = v177
+    v1 = false
+    v0.Visible = v1
+    v0 = v181
+    v1 = false
+    v0.Visible = v1
+    v0 = v35
+    v1 = false
+    v0.Visible = v1
+    ::L_77::
+    v0 = v74
+    if not v0 then goto L_87 end
+    v0 = v70
+    v76 = v0
+    v0 = v123
+    v1 = true
+    v0(v1)
+    v0 = v121
+    v0()
+    return
+    ::L_87::
+    v0 = v179
+    if not v0 then goto L_113 end
+    v0 = false
+    v179 = v0
+    v0 = v180
+    if not v0 then goto L_101 end
+    v0 = v180
+    v2 = 0.2
+    v0:Stop(v2)
+    v0 = nil
+    v180 = v0
+    ::L_101::
+    v0 = v178
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    ::L_113::
+    v0 = v183
+    if not v0 then goto L_149 end
+    v0 = false
+    v183 = v0
+    v0 = v185
+    if not v0 then goto L_127 end
+    v0 = task.cancel
+    v1 = v185
+    v0(v1)
+    v0 = nil
+    v185 = v0
+    ::L_127::
+    v0 = v184
+    if not v0 then goto L_137 end
+    v0 = v184
+    v2 = 0.2
+    v0:Stop(v2)
+    v0 = nil
+    v184 = v0
+    ::L_137::
+    v0 = v182
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    ::L_149::
+    v0 = v103
+    if not v0 then goto L_165 end
+    v0 = false
+    v103 = v0
+    v0 = v187
+    v1 = Color3.fromRGB
+    v2 = 60
+    v3 = 60
+    v4 = 60
+    v1 = v1(v2, v3, v4)
+    v0.Color = v1
+    ::L_165::
+    v0 = v122
+    v0()
+    v0 = v123
+    v1 = v76
+    v0(v1)
+    v0 = v38
+    v1 = false
+    v0.Visible = v1
+    return
+end
+local v196 = false
+v193(v194, v195, v196)
+v193 = v6.CharacterAdded
+v195 = function(p0)
+    local v1 = rebuildNoclipCache
+    v1()
+    v1 = v74
+    if not v1 then goto L_22 end
+    v1 = v122
+    v1()
+    v1 = task.wait
+    local v2 = 0.2
+    v1(v2)
+    v1 = v74
+    if not v1 then goto L_22 end
+    v1 = v123
+    v2 = true
+    v1(v2)
+    v1 = v121
+    v1()
+    v1 = game.PlaceId
+    if v1 ~= 189707 then goto L_75 end
+    v2 = game
+    local v4 = "RunService"
+    v2 = v2:GetService(v4)
+    local v3 = v2.Heartbeat
+    v4 = v2.RenderStepped
+    local v5 = game.Players.LocalPlayer
+    local v6 = Vector3.zero
+    local v7 = function(p0)
+        local v3 = "HumanoidRootPart"
+        local v1 = p0:WaitForChild(v3)
+        if not v1 then goto L_21 end
+        local v2 = nil
+        v3 = v3
+        local v5 = function()
+            local v1 = v1
+            local v0 = v1.Parent
+            if v0 then goto L_11 end
+            v0 = v2
+            v0:Disconnect()
+            ::L_11::
+            v1 = v1
+            v0 = v1.AssemblyLinearVelocity
+            v1 = v1
+            local v2 = v6
+            v1.AssemblyLinearVelocity = v2
+            v1 = v4
+            v1:Wait()
+            v1 = v1
+            v1.AssemblyLinearVelocity = v0
+            return
+        end
+        v3 = v3:Connect(v5)
+        v2 = v3
+        ::L_21::
+        return
+    end
+    local v10 = "HumanoidRootPart"
+    local v8 = p0:WaitForChild(v10)
+    if not v8 then goto L_75 end
+    local v9 = nil
+    local v12 = function()
+        local v1 = v8
+        local v0 = v1.Parent
+        if v0 then goto L_11 end
+        v0 = v9
+        v0:Disconnect()
+        ::L_11::
+        v1 = v8
+        v0 = v1.AssemblyLinearVelocity
+        v1 = v8
+        local v2 = v6
+        v1.AssemblyLinearVelocity = v2
+        v1 = v4
+        v1:Wait()
+        v1 = v8
+        v1.AssemblyLinearVelocity = v0
+        return
+    end
+    v10 = v3:Connect(v12)
+    v9 = v10
+    ::L_75::
+    return
+end
+v193:Connect(v195)
+v193 = {}
+v194 = Instance.new
+v195 = "ScreenGui"
+v196 = v16
+v194 = v194(v195, v196)
+v193["1"] = v194
+v194 = v193["1"]
+v195 = false
+v194.Enabled = v195
+v194 = Instance.new
+v195 = "Frame"
+v196 = v193["1"]
+v194 = v194(v195, v196)
+v193["2"] = v194
+v194 = v193["2"]
+v195 = 0
+v194.BorderSizePixel = v195
+v194 = v193["2"]
+v195 = Color3.fromRGB
+v196 = 254
+local v197 = 199
+local v198 = 255
+v195 = v195(v196, v197, v198)
+v194.BackgroundColor3 = v195
+v194 = v193["2"]
+v195 = UDim2.new
+v196 = 0
+v197 = 316
+v198 = 0
+local v199 = 128
+v195 = v195(v196, v197, v198, v199)
+v194.Size = v195
+v194 = v193["2"]
+v195 = UDim2.new
+v196 = 0.5
+v197 = -150
+v198 = 0.5
+v199 = -50
+v195 = v195(v196, v197, v198, v199)
+v194.Position = v195
+v194 = Instance.new
+v195 = "ImageLabel"
+v196 = v193["2"]
+v194 = v194(v195, v196)
+v193["5"] = v194
+v194 = v193["5"]
+v195 = 0
+v194.BorderSizePixel = v195
+v194 = v193["5"]
+v195 = Color3.fromRGB
+v196 = 255
+v197 = 255
+v198 = 255
+v195 = v195(v196, v197, v198)
+v194.BackgroundColor3 = v195
+v194 = v193["5"]
+v195 = "rbxassetid://97587406223179"
+v194.Image = v195
+v194 = v193["5"]
+v195 = UDim2.new
+v196 = 0
+v197 = 316
+v198 = 0
+v199 = 142
+v195 = v195(v196, v197, v198, v199)
+v194.Size = v195
+v194 = v193["5"]
+v195 = UDim2.new
+v196 = 0
+v197 = 0
+v198 = -0.10938
+v199 = 0
+v195 = v195(v196, v197, v198, v199)
+v194.Position = v195
+v194 = Instance.new
+v195 = "TextBox"
+v196 = v193["5"]
+v194 = v194(v195, v196)
+v195 = "shortened name/display"
+v194.PlaceholderText = v195
+v195 = UDim2.new
+v196 = 0.9
+v197 = -20
+v198 = 0.3
+v199 = -10
+v195 = v195(v196, v197, v198, v199)
+v194.Size = v195
+v195 = UDim2.new
+v196 = 0.05
+v197 = 0
+v198 = 0.3
+v199 = 0
+v195 = v195(v196, v197, v198, v199)
+v194.Position = v195
+v195 = ""
+v194.Text = v195
+v195 = Color3.fromRGB
+v196 = 113
+v197 = 27
+v198 = 255
+v195 = v195(v196, v197, v198)
+v194.BackgroundColor3 = v195
+v195 = Color3.new
+v196 = 1
+v197 = 1
+v198 = 1
+v195 = v195(v196, v197, v198)
+v194.TextColor3 = v195
+v195 = Instance.new
+v196 = "TextButton"
+v197 = v193["5"]
+v195 = v195(v196, v197)
+v196 = UDim2.new
+v197 = 0.4
+v198 = 0
+v199 = 0.25
+local v200 = 0
+v196 = v196(v197, v198, v199, v200)
+v195.Size = v196
+v196 = UDim2.new
+v197 = 0.3
+v198 = 0
+v199 = 0.65
+v200 = 0
+v196 = v196(v197, v198, v199, v200)
+v195.Position = v196
+v196 = "banish >:3"
+v195.Text = v196
+v196 = Color3.fromRGB
+v197 = 255
+v198 = 232
+v199 = 204
+v196 = v196(v197, v198, v199)
+v195.BackgroundColor3 = v196
+v196 = function(p0)
+    local v1 = p0:lower()
+    local v2 = pairs
+    local v3 = v0
+    v3 = v3:GetPlayers()
+    local v4
+    v2, v3, v4 = v2(v3 --[[..top]])
+    goto L_52 -- FORGPREP_INEXT(v2)
+    ::L_16::
+    local v7 = v6
+    if v6 == v7 then goto L_52 end
+    v7 = v6.Name
+    v7 = v7:lower()
+    local v10 = "^"
+    local v11 = v1
+    local v9 = v10 .. v11
+    v7 = v7:match(v9)
+    if v7 then goto L_51 end
+    v7 = v6.DisplayName
+    v7 = v7:lower()
+    v10 = "^"
+    v11 = v1
+    v9 = v10 .. v11
+    v7 = v7:match(v9)
+    if not v7 then goto L_52 end
+    ::L_51::
+    return v6
+    ::L_52::
+    v5, v6 = v2(v3, v4)
+    if v5 ~= nil then v4 = v5; goto L_16 end
+    return
+end
+v197 = v195.MouseButton1Click
+v199 = function()
+    local v0 = v196
+    local v2 = v194
+    local v1 = v2.Text
+    v0 = v0(v1)
+    if not v0 then goto L_124 end
+    v2 = v6
+    v1 = v2.Character
+    v2 = v1
+    if not v2 then goto L_21 end
+    local v6 = "HumanoidRootPart"
+    local v4 = v1:FindFirstChild(v6)
+    v2 = v4
+    local v3 = v0.Character
+    if not v3 then goto L_34 end
+    v3 = v0.Character
+    local v5 = "HumanoidRootPart"
+    v3 = v3:FindFirstChild(v5)
+    ::L_34::
+    if not v2 then goto L_124 end
+    if not v3 then goto L_124 end
+    v4 = v2.CFrame
+    v5 = workspace
+    v6 = -99999
+    v5.FallenPartsDestroyHeight = v6
+    v5 = Instance.new
+    v6 = "BodyVelocity"
+    local v7 = v2
+    v5 = v5(v6, v7)
+    v6 = Vector3.new
+    v7 = 450000000
+    local v8 = 4500000000
+    local v9 = 450000000
+    v6 = v6(v7, v8, v9)
+    v5.Velocity = v6
+    v6 = Vector3.new
+    v7 = math.huge
+    v8 = math.huge
+    v9 = math.huge
+    v6 = v6(v7, v8, v9)
+    v5.MaxForce = v6
+    v6 = tick
+    v6 = v6()
+    v8 = tick
+    v8 = v8()
+    v7 = v8 - v6
+    v8 = 1.5
+    if not (v7 < v8) then goto L_106 end
+    v7 = v3.CFrame
+    v2.CFrame = v7
+    v8 = v1
+    v7 = v8.Heartbeat
+    v7:Wait()
+    goto L_82
+    v5:Destroy()
+    v2.CFrame = v4
+    v7 = workspace
+    v9 = v14
+    v8 = v9.FPDH
+    v7.FallenPartsDestroyHeight = v8
+    ::L_124::
+    return
+end
+v197:Connect(v199)
+return
